@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Numu</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.9.1/remixicon.css"
+        integrity="sha512-FdAV4hphiNQnSV3CopyZQ5GY8ZNiwmI0pGo8meKtmmKjtiro8TNuRB6tqanbQo+tMGRcYxYJkBT5lQTe/3oTlQ=="
+        crossorigin="anonymous" referrerpolicy="no-referrer">
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@1..144,1..1000&family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap');
+
+        @font-face {
+            font-family: 'Kinetic', sans-serif;
+            src: url(./font/kinetika-medium.ttf);
+        }
+
+        * {
+            /* font-family: 'Kinetic',sans-serif; */
+            /* font-family: "Google Sans", sans-serif; */
+            font-family: "Google Sans Flex", sans-serif;
+        }
+
+
+        /* blue - #20b5c9 
+           orange - #ff7a59
+           gray - #c8d6df
+        */
+    </style>
+</head>
+
+<body>
+    <div>
+        
+        <header id="mainHeader"
+            class="fixed z-50 hidden md:flex top-0 left-0 right-0 w-full mx-auto px-5 py-4 flex justify-between items-center bg-transparent transition-all duration-700 ease-in-out">
+        
+            <div class="h-auto w-[60px]">
+                <img id="headerLogo" src="./asset/logo-white.png" alt="numu-logo" class="w-full h-full object-contain">
+            </div>
+        
+            <nav class="flex justify-center items-center gap-10">
+                <ul id="headerNav" class="flex justify-center items-center gap-10 text-white transition-colors duration-500">
+                    <a href="">
+                        <li>About</li>
+                    </a>
+                    <a href="">
+                        <li>Solutions</li>
+                    </a>
+                    <a href="">
+                        <li>Products</li>
+                    </a>
+                    <a href="">
+                        <li>AI Technology</li>
+                    </a>
+                    <a href="">
+                        <li>Partners</li>
+                    </a>
+                </ul>
+        
+                <button class="px-6 py-2 bg-[#20b5c9] text-white rounded-t-2xl rounded-bl-2xl">
+                    Book a demo
+                </button>
+            </nav>
+        </header>
+
+
+        <section>
+            <div class="min-h-screen relative">
+                <div class="absolute top-0 bottom-0 left-0 right-0">
+                    <video src="./asset/hero-bg.mp4" class="w-full h-full object-cover" autoplay loop muted></video>
+                </div>
+                <div class="absolute top-0 bottom-0 left-0 right-0 opacity-20">
+                    <img src="./asset/black-shade.png" alt="" class="h-full w-full object-cover">
+                </div>
+                <div class="h-screen relative flex flex-col md:flex-row justify-center items-start md:justify-between md:items-end px-6 pb-5">
+                    <div class="hidden md:flex flex-col justify-start">
+                        <span
+                            class="border border-[1px] border-[#ffffffb5] bg-[#ffffff1c] solid flex justify-start mr-auto mb-5 px-5 py-3 rounded-3xl backdrop-blur-md bg-[#] text-white">Insurance
+                            Technology Reimagined</span>
+                        <h1 class="text-5xl max-w-[800px] tracking-[-1px] leading-tight text-white text-shadow-xs">Technology Solutions for Insurance Operations and Business Management
+                            </h1>
+                    </div>
+
+                    <div class="hidden md:flex flex-col md:items-end justify-start">
+                        <div class="flex md:flex-col justify-start items-end gap-2 mb-5 md:mb-20">
+                            <div class="flex flex-col gap-2 md:md:w-[200px] text-end backdrop-blur-md p-5 rounded-3xl border border-[#ffffffb5] text-white">
+                                <span class="text-2xl md:text-4xl">$18bn</span>
+                                <span class="text-sm md:text-base">Premiums Handled Annually</span>
+                            </div>
+                            <div class="flex flex-col gap-2 md:w-[200px] text-end backdrop-blur-md p-5 rounded-3xl border border-[#ffffffb5] text-white">
+                                <span class="text-lg md:text-4xl">18</span>
+                                <span class="text-sm md:text-base">Leading Insurers Trust Us</span>
+                            </div>
+                            <div class="flex flex-col gap-2 md:w-[200px] text-end backdrop-blur-md p-5 rounded-3xl border border-[#ffffffb5] text-white">
+                                <span class="text-4xl">150+</span>
+                                <span>Brokers Rely on Us</span>
+                            </div>
+                        </div>
+                        <div class="hidden md:flex relative z-10 justify-start items-center">
+                            <button class="cursor-pointer text-gray-900 flex items-center gap-2 px-4 py-2 rounded-3xl border-[#ffffffb5] border bg-[#fff]">Discover More <span class="w-[30px] h-[30px] flex justify-center items-center bg-gradient-to-r from-[#ff7a59] to-[#dd5330] rounded-full backdrop-blur-lg text-white"><i class="ri-arrow-right-down-line"></i></span></button>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col justify-end md:hidden">
+                        <span
+                            class="border border-[1px] border-[#ffffffb5] bg-[#ffffff1c] solid flex justify-start mr-auto mb-5 px-5 py-3 rounded-3xl backdrop-blur-md bg-[#] text-white">Insurance
+                            Technology Reimagined</span>
+                        <h1 class="text-3xl md:text-5xl max-w-[800px] tracking-[-1px] leading-tight text-white text-shadow-xs">Technology Solutions for Insurance Operations and Business Management
+                            </h1>
+                    </div>
+
+                    <div class="flex md:hidden relative z-10 justify-start items-start w-full mt-5">
+                            <button class="cursor-pointer text-gray-900 flex items-center gap-2 px-4 py-2 rounded-3xl border-[#ffffffb5] border bg-[#fff]">Discover More <span class="w-[30px] h-[30px] flex justify-center items-center bg-gradient-to-r from-[#ff7a59] to-[#dd5330] rounded-full backdrop-blur-lg text-white"><i class="ri-arrow-right-down-line"></i></span></button>
+                        </div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="h-screen relative">
+                <div class="absolute top-0 bottom-0 left-0 right-0 opacity-5">
+                    <img src="./asset/logo.png" alt="" class="w-full h-full object-contain">
+                </div>
+                <div class="h-full relative flex justify-center items-center px-6 pb-5">
+                    <div class="flex flex-col juatify-center items-center">
+                        <span class="mb-5">About Numu</span>
+                        <div>
+                            <p class="md:text-left font-light text-3xl md:text-5xl text-center md:text-start">
+                                <span class="md:pl-34">
+                                    <span class="text-[#ff7a59] font-normal">Numu</span> provides insurers and
+                                    reinsurers
+                                </span>
+                                <span class="max-w-[900px] lg:block">
+                                    with reliable SaaS platforms for underwriting and distribution. Our low-code solutions simplify workflows, reduce operational costs, and improve operational efficiency across insurance processes.
+                                </span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="min-h-screen mb-10 lg:mb-0">
+                <div class="h-full flex flex-col justify-center items-center px-6 pb-5">
+                    <div class="w-full flex flex-col lg:flex-row justify-center lg:justify-between items-center lg:items-end">
+                        <div class="flex flex-col text-center lg:text-start mb-5 lg:mb-0">
+                            <span class="mb-5">Our Approach</span>
+                            <h2 class="text-4xl">
+                                Simplifying Insurance
+                                <span class="block">Through Intelligent Digital Solutions</span>
+                            </h2>
+                        </div>
+                        <div class="max-w-[400px] lg:text-end text-center">
+                            <span>We make insurance simple with smart technology, faster processes, and easy digital solutions for everyone.</span>
+                        </div>
+                    </div>
+
+                    <div class="grid lg:grid-cols-2 w-full mt-10 gap-10">
+                        <div class="w-full">
+                            <div class="w-full shadow-[0_3px_10px_rgb(0,0,0,0.2)] h-[400px] bg-[#000] relative rounded-3xl overflow-hidden">
+                                <img src="./asset/protect.png" alt="" class="w-full h-full object-cover">
+                                <span class="absolute z-10 top-5 left-5 border border-[#fff] backdrop-blur-lg px-4 py-2 rounded-3xl bg-[#fff]">Better Protection</span>
+                            </div>
+                            <p></p>
+                        </div>
+                        <div class="w-full md:flex grid gap-5 justify-between h-[400px]">
+                            <div class="md:w-[50%] h-[200px] mt-auto rounded-3xl bg-gradient-to-r from-[#ff7a59] to-[#dd5330] shadow-[0_3px_10px_rgb(0,0,0,0.2)] px-4 py-5">
+                                <span class="text-2xl flex gap-2 items-center text-white"><span class="text-[#fff]"><i class="ri-brain-ai-3-fill"></i></span>Smart Technology</span>
+                                <p class="mt-5 text-gray-200">Advanced technology that automates processes, improves accuracy, and delivers smarter insurance solutions.</p>
+                            </div>
+                            <div class="md:w-[50%] shadow-[0_3px_10px_rgb(0,0,0,0.2)] h-[200px] rounded-3xl bg-[#000] overflow-hidden relative">
+                                <img src="./asset/seamless-exp.png" alt="" class="w-full h-full object-cover">
+                                <span class="absolute z-10 top-5 left-5 border border-[#fff] backdrop-blur-lg px-4 py-2 rounded-3xl bg-[#fff]">Seamless Experience</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="min-h-screen relative">
+                <div class="absolute inset-0 z-0 flex items-end lg:items-center justify-between
+                                    pointer-events-none select-none text-[clamp(100px,35vw,480px)]
+                                    xl:text-[clamp(200px,150vw,480px)]
+                                    font- text-[#c8d6df40]">
+                    <span>N</span>
+                    <span>u</span>
+                    <span>m</span>
+                    <span>u</span>
+                </div>
+                <div>
+                    <div>
+                        <div class="md:px-6 relative">
+                            <div class="px-6 md:px-0 flex flex-col justify-center mb-10 lg:mb-0 lg:justify-start items-center lg:items-start text-center lg:text-left lg:absolute z-20 top-[20%]">
+                                <span class="">Intelligent Insurance Technology</span>
+                                <h2 class="text-3xl px-2 md:text-5xl tracking-[-1px] mt-5 mb-5">Transforming Insurance<span class="block">
+                                        Through Intelligent <span class="block">Innovation.</span></span></h2>
+                                <p class="max-w-[400px]">Empowering insurers and reinsurers with smarter underwriting, seamless distribution, and next-generation digital solutions.</p>
+                                <div class="mt-10">
+                                    <button
+                                        class="rounded-t-2xl cursor-pointer rounded-bl-2xl bg-[#20b5c9] px-6 py-2 text-white">Discover
+                                        Numu</button>
+                                </div>
+                            </div>
+                            <div class="w-full h-screen relative">
+                                <img src="./asset/numo-agent1.png" alt="" class="w-full h-full object-cover md:object-contain">
+                            </div>
+                            <div></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="absolute z-10 bg-gradient-to-b from-transparent to-white bottom-0 left-0 right-0 h-[300px]">
+                </div>
+            </div>
+        </section>
+
+
+        <section>
+            <div class="min-h-screen bg-gradient-to-r from-[#ff7a59] to-[#dd5330] rounded-t-[50px] md:rounded-t-[100px] relative">
+                <div class="flex flex-col justify-center items-center h-full">
+                    <div class="px-6 pt-20">
+                        <div class="flex flex-col justify-center items-center">
+                            <span
+                                class="text-center mb-10 flex items-center gap-2 border px-6 py-2 border-[#fff] rounded-3xl text-[#f9f9f9ba]">Our
+                                Solution <span
+                                    class="w-[25px] h-[25px] bg-[#fff] text-black flex items-center justify-center rounded-full"><i
+                                        class="ri-git-merge-fill"></i></span></span>
+                            <h2 class="text-center text-3xl md:text-5xl text-white max-w-[700px]">Integrated insurance solutions designed for smarter operations and seamless business processes.</h2>
+                        </div>
+
+                        <div class="grid md:grid-cols-3 mt-10 max-w-[1000px]">
+                            <div>
+                                <p class="text-gray-200">Numu delivers flexible insurance technology solutions that simplify complex workflows, improve operational efficiency, and support seamless business processes. Our platforms help insurers automate tasks, enhance decision-making, and manage operations with greater accuracy and control.</p>
+                            </div>
+                            <div class="w-full h-[200px]">
+                                <img src="./asset/solution-obj.png" alt="numu-solution-obj"
+                                    class="w-full h-full object-contain">
+                            </div>
+                            <div class="text-end">
+                                <p class="text-gray-200">Numu connects insurance systems through seamless integration, enabling efficient data exchange, streamlined distribution, and improved operational visibility. Our technology helps businesses manage processes with greater flexibility and control.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="grid md:grid-cols-2 px-2 gap-y-5 lg:gap-y-0 lg:grid-cols-3 relative z-1 gap-x-5 w-full pb-20 max-w-[900px] mx-auto mt-10">
+                        <div class="w-full h-[300px] bg-[#fff] shadow-[0_3px_10px_rgb(0,0,0,0.2)] rounded-3xl">
+                            <div class="px-4 py-5">
+                                <span class="text-3xl">Intelligent Workflow <span class="bg-gradient-to-r from-[#ff7a59] text-white to-[#dd5330]">Automation</span></span>
+                                <p class="mt-5 text-gray-600">Build and configure complex insurance workflows with flexible low-code platforms, reducing manual processes and operational complexity.</p>
+                            </div>
+                        </div>
+                        <div class="w-full h-[300px] bg-[#fff] shadow-[0_3px_10px_rgb(0,0,0,0.2)] rounded-3xl">
+                            <div class="px-4 py-5">
+                                <span class="text-3xl"><span class="bg-gradient-to-r from-[#ff7a59] text-white to-[#dd5330]">AI-Driven</span> Underwriting</span>
+                                <p class="mt-5 text-gray-600">Build and configure complex insurance workflows with flexible low-code platforms, reducing manual processes and operational complexity.</p>
+                            </div>
+                        </div>
+                        <div class="w-full h-[300px] bg-[#fff] shadow-[0_3px_10px_rgb(0,0,0,0.2)] rounded-3xl">
+                            <div class="px-4 py-5">
+                                <span class="text-3xl">Connected Insurance<span class="bg-gradient-to-r from-[#ff7a59] text-white to-[#dd5330]"> Ecosystem</span></span>
+                                <p class="mt-5 text-gray-600">Build and configure complex insurance workflows with flexible low-code platforms, reducing manual processes and operational complexity.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div
+                    class="absolute bottom-0 left-0 right-0 h-[300px] bg-gradient-to-b from-transparent via-white/50 to-white ">
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="min-h-screen pt-20 bg-gradient-to-b from-transparent to-[#fff]">
+                <div class="h-full flex justify-center items-center">
+                    <div>
+                        <div class="flex justify-center items-center flex-col">
+                            <span class="mb-5">Our Products</span>
+                            <h2 class="text-3xl px-2 md:text-5xl max-w-[700px] text-center">Specialized SaaS Solutions for Insurance</h2>
+                        </div>
+                        <section class="pb-20 lg:pb-20 pt-10 bg-white">
+                        <div class="max-w-7xl mx-auto px-6">
+
+                            <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+
+                                <div class="group border border-gray-200 rounded-[20px] p-7 lg:p-9 hover:border-[#1682ce]/40 transition-all duration-300">
+
+                                    <div class="flex justify-between items-center">
+                                        <span class="text-xs tracking-widest uppercase text-gray-400 font-medium">
+                                            01 / Health
+                                        </span>
+                                        <span class="text-sm text-[#fff] bg-gradient-to-r from-[#20b5c9] to-[#008ea1] px-4 py-2 rounded-full">
+                                            Insurance Platform
+                                        </span>
+                                    </div>
+
+                                    <div class="mt-10 mb-9">
+                                        <h3 class="text-3xl lg:text-[38px] font-semibold tracking-tight text-[#17253a]">
+                                            Health Insurance
+                                        </h3>
+                                        <p class="text-gray-500 text-[15px] leading-7 mt-4 max-w-lg">
+                                            A unified platform for designing health products,
+                                            managing enrollment and streamlining insurance operations.
+                                        </p>
+                                    </div>
+
+                                    <div class="border-t border-gray-200">
+
+                                        <div class="py-5 border-b border-gray-200">
+                                            <span class="text-xs text-gray-400 uppercase tracking-wider">
+                                                Individual & Family
+                                            </span>
+
+                                            <div class="grid grid-cols-2 gap-y-4 gap-x-3 mt-5">
+                                                <span class="text-sm text-[#26364a]">Product Design</span>
+                                                <span class="text-sm text-[#26364a]">Member Enrollment</span>
+                                                <span class="text-sm text-[#26364a]">Eligibility Management</span>
+                                                <span class="text-sm text-[#26364a]">Policy Administration</span>
+                                            </div>
+                                        </div>
+
+                                        <div class="py-5">
+                                            <span class="text-xs text-gray-400 uppercase tracking-wider">
+                                                Group & Corporate
+                                            </span>
+
+                                            <div class="grid grid-cols-2 gap-y-4 gap-x-3 mt-5">
+                                                <span class="text-sm text-[#26364a]">Group Configuration</span>
+                                                <span class="text-sm text-[#26364a]">Benefits Administration</span>
+                                                <span class="text-sm text-[#26364a]">Coverage Management</span>
+                                                <span class="text-sm text-[#26364a]">Renewal Management</span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <a href="#" class="mt-6 pt-5 border-t border-gray-200 flex justify-between items-center text-sm font-semibold text-[#008ea1]">
+                                        Explore Health Platform
+                                        <span class="text-xl group-hover:translate-x-1 text-white w-[30px] h-[30px] rounded-full flex items-center justify-center transition-transform bg-gradient-to-r from-[#20b5c9] to-[#008ea1]">↗</span>
+                                    </a>
+                                </div>
+
+                                <div class="group border border-gray-200 rounded-[20px] p-7 lg:p-9 bg-[#f8f9fb] hover:border-[#1682ce]/40 transition-all duration-300">
+
+                                    <div class="flex justify-between items-center">
+                                        <span class="text-xs tracking-widest uppercase text-gray-400 font-medium">
+                                            02 / Motor
+                                        </span>
+                                        <span class="text-sm text-[#fff] bg-gradient-to-r from-[#ff7a59] to-[#dd5330] px-4 py-2 rounded-full">
+                                            Insurance Platform
+                                        </span>
+                                    </div>
+
+                                    <div class="mt-10 mb-9">
+                                        <h3 class="text-3xl lg:text-[38px] font-semibold tracking-tight text-[#17253a]">
+                                            Motor Insurance
+                                        </h3>
+                                        <p class="text-gray-500 text-[15px] leading-7 mt-4 max-w-lg">
+                                            An integrated environment for managing motor insurance
+                                            products, pricing, distribution and policy lifecycle.
+                                        </p>
+                                    </div>
+
+                                    <div class="border-t border-gray-200">
+
+                                        <div class="grid grid-cols-2">
+
+                                            <div class="py-6 border-b border-r border-gray-200 pr-4">
+                                                <span class="text-xs text-gray-400">01</span>
+                                                <h4 class="text-base font-medium text-[#17253a] mt-3">
+                                                    Product Configuration
+                                                </h4>
+                                                <p class="text-sm text-gray-500 mt-2 leading-6">
+                                                    Adapt coverage, products and insurance rules.
+                                                </p>
+                                            </div>
+
+                                            <div class="py-6 border-b border-gray-200 pl-5">
+                                                <span class="text-xs text-gray-400">02</span>
+                                                <h4 class="text-base font-medium text-[#17253a] mt-3">
+                                                    Risk & Pricing
+                                                </h4>
+                                                <p class="text-sm text-gray-500 mt-2 leading-6">
+                                                    Configure pricing and underwriting decisions.
+                                                </p>
+                                            </div>
+
+                                            <div class="py-6 border-r border-gray-200 pr-4">
+                                                <span class="text-xs text-gray-400">03</span>
+                                                <h4 class="text-base font-medium text-[#17253a] mt-3">
+                                                    Policy Lifecycle
+                                                </h4>
+                                                <p class="text-sm text-gray-500 mt-2 leading-6">
+                                                    Manage issuance, endorsements and renewals.
+                                                </p>
+                                            </div>
+
+                                            <div class="py-6 pl-5">
+                                                <span class="text-xs text-gray-400">04</span>
+                                                <h4 class="text-base font-medium text-[#17253a] mt-3">
+                                                    Digital Distribution
+                                                </h4>
+                                                <p class="text-sm text-gray-500 mt-2 leading-6">
+                                                    Connect partners and distribution channels.
+                                                </p>
+                                            </div>
+
+                                        </div>
+                                    </div>
+
+                                    <a href="#" class="mt-6 pt-5 border-t border-gray-200 flex justify-between items-center text-sm font-semibold text-[#dd5330]">
+                                        Explore Motor Platform
+                                        <span class="text-xl group-hover:translate-x-1 text-white w-[30px] h-[30px] rounded-full flex items-center justify-center transition-transform bg-gradient-to-r from-[#ff7a59] to-[#dd5330]">↗</span>
+                                    </a>
+                                </div>
+
+                            </div>
+                        </div>
+                        </section>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="min-h-screen">
+                <div class="h-full flex justify-center items-center">
+                    <div class="grid lg:grid-cols-2 px-6 gap-10">
+                        <div class="md:border-r md:pr-10">
+                            <div class="flex flex-col justify-center items-center text-center lg:justify-start lg:items-start lg:text-left">
+                                <span class="">AI Capabilities</span>
+                                <h2 class="text-3xl px-2 md:text-5xl mt-5 mb-5">AI-Powered Underwriting</h2>
+                                <p>Harness the power of artificial intelligence to enhance risk assessment and optimize
+                                    underwriting
+                                    processes.
+                                </p>
+                            </div>
+                            <div class="mt-10 shadow-[0_3px_10px_rgb(0,0,0,0.2)] h-[500px] rounded-t-[70px] rounded-bl-[70px] overflow-hidden">
+                                <img src="./asset/AI-Powered Underwriting Panel.png" alt="ai-powered-underwriting"
+                                    class="w-full h-full object-cover">
+                            </div>
+                        </div>
+
+                        <div class="grid md:grid-cols-2 gap-x-5 gap-y-5 lg:gap-y-0">
+                            <div class="w-full h-[330px] shadow-[0px_2px_3px_-1px_rgba(0,0,0,0.1),0px_1px_0px_0px_rgba(25,28,33,0.02),0px_0px_0px_1px_rgba(25,28,33,0.08)] bg-gray-200 rounded-3xl md:rounded-br-[0px] md:rounded-t-[50px] md:rounded-bl-[50px] px-5 py-10">
+                                <h4 class="text-3xl">Intelligent Risk Assessment</h4>
+                                <p class="mt-5">AI analyses applicant data to identify risk factors and support accurate underwriting decisions.</p>
+                            </div>
+                            <div class="w-full h-[330px] shadow-[0px_2px_3px_-1px_rgba(0,0,0,0.1),0px_1px_0px_0px_rgba(25,28,33,0.02),0px_0px_0px_1px_rgba(25,28,33,0.08)] bg-gray-200 md:rounded-t-[50px] md:rounded-br-[50px] md:rounded-bl-[0px] rounded-3xl px-5 py-10">
+                                <h4 class="text-3xl">Automated Decision-Making</h4>
+                                <p class="mt-5">Streamline underwriting workflows with intelligent automation and reduce manual intervention.</p>
+                            </div>
+                            <div class="w-full h-[330px] shadow-[0px_2px_3px_-1px_rgba(0,0,0,0.1),0px_1px_0px_0px_rgba(25,28,33,0.02),0px_0px_0px_1px_rgba(25,28,33,0.08)] bg-gray-200 md:rounded-b-[50px] rounded-3xl md:rounded-tr-[0px] md:rounded-tl-[50px] px-5 py-10">
+                                <h4 class="text-3xl">Accurate Risk Pricing</h4>
+                                <p class="mt-5">Evaluate risk profiles and support consistent, data-driven insurance pricing.</p>
+                            </div>
+                            <div class="w-full h-[330px] shadow-[0px_2px_3px_-1px_rgba(0,0,0,0.1),0px_1px_0px_0px_rgba(25,28,33,0.02),0px_0px_0px_1px_rgba(25,28,33,0.08)] bg-gray-200 md:rounded-b-[50px] md:rounded-tl-[0px] rounded-3xl md:rounded-tr-[50px] px-5 py-10">
+                                <h4 class="text-3xl">Real-Time Data Analysis</h4>
+                                <p class="mt-5">Process large datasets efficiently to deliver faster insights and informed decisions.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="h-[100svh] relative bg-[linear-gradient(180deg,#EAF3F0_0%,#C6DFD9_14%,#83B8AD_30%,#478C82_48%,#24544D_68%,#102A26_84%,#071310_100%)] mt-20">
+                <div class="h-full">
+                    <div class="h-full">
+                        
+                        <div class="flex flex-col justify-center items-center h-full">
+                            <div class="hidden md:flex mb-20 flex-col justify-center items-center text-center">
+                                <span class="text-5xl text-white bg-gradient-to-r from-transparent via-[#20b5c98c] to-[008ea1] px-4 py-2">Data Protection</span>
+                                <p class="mt-2 text-gray-200 max-w-[700px]">Numu ensures your data remains secure through advanced protection systems and robust security protocols. We safeguard sensitive information while maintaining privacy, trust, and compliance.</p>
+                            </div>
+                            <div class="md:flex justify-center grid gap-5 md:gap-10">
+                                <div>
+                                    <span class="text-3xl lg:text-5xl text-white flex flex-col items-end">Protecting What<span class="block">Most Matters</span></span>
+                                </div>
+                                <div class="w-auto h-[250px]">
+                                    <img src="./asset/circle-obj1.png" alt="" class="w-full h-full object-contain">
+                                </div>
+                                <div class="mt-auto">
+                                    <span class="text-3xl lg:text-5xl text-white flex flex-col items-start">Securing Every <span class="block">Layer of Data</span></span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="h-screen">
+                <div class="h-full w-full flex flex-col justify-center items-center">
+                    <div class="text-center">
+                        <span>Who We Work With</span>
+                        <h2 class="text-3xl px-2 md:text-5xl mt-3 max-w-[700px]">Trusted by Leading Insurers and Reinsurers</h2>
+                    </div>
+
+                    <div class="mt-10 max-w-[900px] mx-auto w-full overflow-hidden">
+                        <div id="logoTrack" class="flex w-max">
+
+                            <div class="logo-group flex shrink-0 items-center gap-20 pr-20">
+                                <div class="w-[60px] shrink-0">
+                                    <img src="./asset/logos/al-buhaira-national-insurance.jpeg"
+                                        class="w-full h-full object-contain" alt="Logo">
+                                </div>
+
+                                <div class="w-[150px] shrink-0">
+                                    <img src="./asset/logos/Al_Ittihad_Al_Watani_Blue-logo.svg"
+                                        class="w-full h-full object-contain" alt="Logo">
+                                </div>
+
+                                <div class="w-[110px] shrink-0">
+                                    <img src="./asset/logos/dni-logo.png"
+                                        class="w-full h-full object-contain" alt="Logo">
+                                </div>
+
+                                <div class="w-[110px] shrink-0">
+                                    <img src="./asset/logos/dubai-insurance.jpeg"
+                                        class="w-full h-full object-contain" alt="Logo">
+                                </div>
+
+                                <div class="w-[60px] shrink-0">
+                                    <img src="./asset/logos/medgulflebanon-logo.jpeg"
+                                        class="w-full h-full object-contain" alt="Logo">
+                                </div>
+
+                                <div class="w-[110px] shrink-0">
+                                    <img src="./asset/logos/orient-takaful (1).jpg"
+                                        class="w-full h-full object-contain" alt="Logo">
+                                </div>
+
+                                <div class="w-[160px] shrink-0">
+                                    <img src="./asset/logos/rak-insurance.png"
+                                        class="w-full h-full object-contain" alt="Logo">
+                                </div>
+
+                                <div class="w-[60px] shrink-0">
+                                    <img src="./asset/logos/takaful-emarat.png"
+                                        class="w-full h-full object-contain" alt="Logo">
+                                </div>
+
+                                <div class="w-[60px] shrink-0">
+                                    <img src="./asset/logos/al-buhaira-national-insurance.jpeg"
+                                        class="w-full h-full object-contain" alt="Logo">
+                                </div>
+
+                                <div class="w-[60px] shrink-0">
+                                    <img src="./asset/logos/al-buhaira-national-insurance.jpeg"
+                                        class="w-full h-full object-contain" alt="Logo">
+                                </div>
+                            </div>
+
+                            <div class="logo-group flex shrink-0 items-center gap-20 pr-20" aria-hidden="true"></div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="mb-20">
+                <div class="flex h-full flex-col justify-center items-center">
+                    <div class="px-2">
+                        <h2 class="max-w-[700px] text-3xl md:text-5xl text-center leading-tight">A smarter way to <span
+                                class="bg-[#ff7a59] text-[#fff] px-2">protect</span> what
+                            <span class="bg-[#20b5c9] text-white mr-2 rounded-full text-xl md:text-5xl p-2"><i
+                                    class="ri-user-heart-line"></i></span>matters most in your life.
+                        </h2>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="min-h-screen mb-4">
+            <div class="relative h-screen w-[98%] mx-auto rounded-[40px] md:rounded-[100px] overflow-hidden">
+                <div class="absolute top-0 bottom-0 left-0 right-0">
+                    <img src="./asset/get-in-touch.png" alt="" class="w-full h-full object-cover">
+                </div>
+                <div class="absolute top-0 bottom-0 left-0 right-0 opacity-50 md:opacity-30">
+                    <img src="./asset/black-shade.png" alt="" class="w-full h-full object-cover">
+                </div>
+                <div class="relative h-full flex flex-col justify-end pb-10 items-center">
+                    <div class="flex flex-col md:flex-row items-center gap-3">
+                        <div class="flex items-center -space-x-3">
+                            <img src="./asset/profile1.jpg"
+                                class="w-9 h-9 rounded-full object-cover border-2 border-white"
+                                alt="Customer">
+
+                            <img src="./asset/profile2.jpg"
+                                class="w-9 h-9 rounded-full object-cover border-2 border-white"
+                                alt="Customer">
+
+                            <img src="./asset/profile3.jpg"
+                                class="w-9 h-9 rounded-full object-cover border-2 border-white"
+                                alt="Customer">
+
+                            <img src="./asset/profile4.jpg"
+                                class="w-9 h-9 rounded-full object-cover border-2 border-white"
+                                alt="Customer">
+                        </div>
+                        <span class="text-white text-sm whitespace-nowrap">
+                            Trusted by insurers and partners
+                        </span>
+                        <div class="flex items-center gap-1 text-yellow-400">
+                            <i class="ri-star-fill"></i>
+                            <i class="ri-star-fill"></i>
+                            <i class="ri-star-fill"></i>
+                            <i class="ri-star-fill"></i>
+                            <i class="ri-star-fill"></i>
+                        </div>
+                    </div>
+                    <div class="mt-2 px-2">
+                        <h2 class="text-3xl md:text-5xl max-w-[700px] text-center text-white">Insurance solutions that move your business forward.</h2>
+                    </div>
+                    <div class="mt-5">
+                        <button class="text-gray-900 cursor-pointer flex items-center gap-2 px-4 py-2 rounded-3xl border-[#ffffffb5] border bg-[#fff]">Discover More <span class="w-[30px] h-[30px] text-white flex justify-center items-center bg-gradient-to-r from-[#ff7a59] to-[#dd5330] rounded-full backdrop-blur-lg"><i class="ri-arrow-right-up-line"></i></span></button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <footer class="w-full overflow-hidden bg-gradient-to-r from-[#ff7a59] to-[#dd5330] pt-16">
+
+            
+            <div class="max-w-[1500px] mx-auto px-4 md:px-8">
+
+                <div class="px-8 md:px-14 pb-6 text-white">
+
+                    <div class="grid grid-cols-2 md:grid-cols-5 gap-10 md:gap-8">
+
+                        <div class="col-span-2 md:col-span-1">
+                            <h2 class="text-2xl md:text-3xl font-medium leading-tight">
+                                Start your journey<br>
+                                with Numu
+                            </h2>
+
+                            <p class="text-white/60 text-sm mt-4 leading-relaxed">
+                                Smarter insurance solutions, designed around your needs.
+                            </p>
+
+                            <a href="#contact"
+                                class="inline-flex mt-6 px-5 py-3 rounded-md bg-[#20b5c9] hover:text-[#000] text-[#fff] text-sm font-medium hover:bg-white transition-colors">
+                                Contact Us
+                            </a>
+                        </div>
+
+                        <div>
+                            <h3 class="text-base font-semibold mb-5">Solutions</h3>
+
+                            <ul class="space-y-3 text-sm text-white/65">
+                                <li><a href="#" class="hover:text-white transition">Health Insurance</a></li>
+                                <li><a href="#" class="hover:text-white transition">Life Insurance</a></li>
+                                <li><a href="#" class="hover:text-white transition">AI Underwriting</a></li>
+                                <li><a href="#" class="hover:text-white transition">Claims Analysis</a></li>
+                                <li><a href="#" class="hover:text-white transition">Risk Assessment</a></li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <h3 class="text-base font-semibold mb-5">Company</h3>
+
+                            <ul class="space-y-3 text-sm text-white/65">
+                                <li><a href="#" class="hover:text-white transition">About Us</a></li>
+                                <li><a href="#" class="hover:text-white transition">Our Team</a></li>
+                                <li><a href="#" class="hover:text-white transition">How It Works</a></li>
+                                <li><a href="#" class="hover:text-white transition">Careers</a></li>
+                                <li><a href="#" class="hover:text-white transition">Contact</a></li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <h3 class="text-base font-semibold mb-5">Resources</h3>
+
+                            <ul class="space-y-3 text-sm text-white/65">
+                                <li><a href="#" class="hover:text-white transition">Guides</a></li>
+                                <li><a href="#" class="hover:text-white transition">FAQs</a></li>
+                                <li><a href="#" class="hover:text-white transition">Privacy Policy</a></li>
+                                <li><a href="#" class="hover:text-white transition">Terms</a></li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <h3 class="text-base font-semibold mb-5">Social</h3>
+
+                            <ul class="space-y-3 text-sm text-white/65">
+                                <li><a href="#" class="hover:text-white transition">LinkedIn</a></li>
+                                <li><a href="#" class="hover:text-white transition">Instagram</a></li>
+                                <li><a href="#" class="hover:text-white transition">Facebook</a></li>
+                                <li><a href="#" class="hover:text-white transition">YouTube</a></li>
+                            </ul>
+                        </div>
+
+                    </div>
+
+                    <div class="w-full h-px bg-white/15 my-12"></div>
+
+                    <div class="relative w-full flex justify-center items-center overflow-hidden select-none">
+                        <div class="lg:w-[220px] h-auto opacity-50">
+                            <img src="./asset/logo-white.png" alt="" class="w-full h-full object-contain">
+                        </div>
+                        <div class="flex items-center justify-center whitespace-nowrap
+                        text-[clamp(100px,22vw,340px)]
+                        font-normal tracking-[-0.07em]
+                        leading-[0.85] text-[#fff]/50">
+
+                            <span>Numu</span>
+
+                        </div>
+
+                    </div>
+
+                    <div
+                        class="mt-12 flex flex-col md:flex-row justify-between items-center gap-5 text-xs text-white/50">
+
+                        <a href="#" class="hover:text-white transition">
+                            Privacy Policy
+                        </a>
+
+                        <p>
+                            © <span id="copyrightYear"></span> Numu. All Rights Reserved.
+                        </p>
+
+                        <a href="#" class="hover:text-white transition">
+                            Terms & Conditions
+                        </a>
+
+                    </div>
+
+                </div>
+            </div>
+
+        </footer>
+
+        <script>
+            document.getElementById("copyrightYear").textContent =
+                new Date().getFullYear();
+          
+
+            const header = document.getElementById("mainHeader");
+            const logo = document.getElementById("headerLogo");
+            const nav = document.getElementById("headerNav");
+
+            let isScrolled = false;
+
+            window.addEventListener("scroll", () => {
+
+                const shouldScroll = window.scrollY > 0;
+
+                if (shouldScroll === isScrolled) return;
+
+                isScrolled = shouldScroll;
+
+                if (isScrolled) {
+
+                    header.classList.add(
+                        "max-w-[900px]",
+                        "bg-white",
+                        "shadow-lg",
+                        "rounded-2xl",
+                        "top-4"
+                    );
+
+                    header.classList.remove("bg-transparent");
+
+                    logo.src = "./asset/logo.png";
+
+                    nav.classList.replace("text-white", "text-gray-900");
+
+                } else {
+
+                    header.classList.remove(
+                        "max-w-[900px]",
+                        "bg-white",
+                        "shadow-lg",
+                        "rounded-2xl",
+                        "top-4"
+                    );
+
+                    header.classList.add("bg-transparent");
+
+                    logo.src = "./asset/logo-white.png";
+
+                    nav.classList.replace("text-gray-900", "text-white");
+                }
+
+            }, { passive: true });
+
+
+        </script>
+
+
+
+    </div>
+
+
+
+    <script>
+        const track = document.getElementById("logoTrack");
+
+        const firstGroup = track.querySelector(".logo-group");
+        const secondGroup = track.querySelector(".logo-group:last-child");
+
+        // Duplicate the first group
+        secondGroup.innerHTML = firstGroup.innerHTML;
+
+        let position = 0;
+        let speed = 50; // Pixels per second
+        let previousTime = 0;
+        let groupWidth = 0;
+
+        function updateWidth() {
+            groupWidth = firstGroup.offsetWidth;
+        }
+
+        updateWidth();
+
+        window.addEventListener("resize", updateWidth);
+
+        function animate(time) {
+
+            if (!previousTime) previousTime = time;
+
+            const delta = (time - previousTime) / 1000;
+
+            previousTime = time;
+
+            position += speed * delta;
+
+            if (position >= groupWidth) {
+                position -= groupWidth;
+            }
+
+            track.style.transform = `translate3d(-${position}px, 0, 0)`;
+
+            requestAnimationFrame(animate);
+        }
+
+        requestAnimationFrame(animate);
+    </script>
+</body>
+
+</html>

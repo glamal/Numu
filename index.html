@@ -1,0 +1,2083 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Numu</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.9.1/remixicon.css"
+        integrity="sha512-FdAV4hphiNQnSV3CopyZQ5GY8ZNiwmI0pGo8meKtmmKjtiro8TNuRB6tqanbQo+tMGRcYxYJkBT5lQTe/3oTlQ=="
+        crossorigin="anonymous" referrerpolicy="no-referrer">
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@1..144,1..1000&family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap');
+
+        @font-face {
+            font-family: 'Kinetic', sans-serif;
+            src: url(./font/kinetika-medium.ttf);
+        }
+
+        * {
+            /* font-family: 'Kinetic',sans-serif; */
+            /* font-family: "Google Sans", sans-serif; */
+            font-family: "Google Sans Flex", sans-serif;
+        }
+
+
+        /* blue - #20b5c9 
+           orange - #ff7a59
+           gray - #c8d6df
+        */
+
+        /* GSAP Per-Line Masked Text Reveal (Zero Layout Shift) */
+        .numu-line-mask {
+            display: block;
+            overflow: hidden;
+        }
+
+        .numu-line-mask--inline {
+            display: inline-block;
+            overflow: hidden;
+            vertical-align: bottom;
+            max-width: 100%;
+        }
+
+        .numu-line-inner {
+            display: block;
+        }
+
+        .numu-line-mask--inline > .numu-line-inner {
+            display: inline-block;
+        }
+
+        .numu-clip-overflow {
+            overflow: hidden;
+        }
+
+        /* Minimal Lenis smooth scroll rules (no layout or transform changes) */
+        html.lenis,
+        html.lenis body {
+            height: auto;
+        }
+
+        .lenis.lenis-smooth [data-lenis-prevent] {
+            overscroll-behavior: contain;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .numu-line-mask {
+                overflow: visible;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div>
+        
+        <header id="mainHeader"
+            class="fixed z-50 hidden lg:flex top-0 left-0 right-0 w-full mx-auto px-5 py-4 flex justify-between items-center bg-transparent transition-all duration-700 ease-in-out">
+        
+            <div class="h-auto w-[60px]">
+                <img id="headerLogo" src="./asset/logo-white.png" alt="numu-logo" class="w-full h-full object-contain">
+            </div>
+        
+            <nav class="flex justify-center items-center gap-10">
+                <ul id="headerNav" class="flex justify-center items-center gap-10 text-white transition-colors duration-500">
+                    <a href="">
+                        <li>About</li>
+                    </a>
+                    <a href="">
+                        <li>Solutions</li>
+                    </a>
+                    <a href="">
+                        <li>Products</li>
+                    </a>
+                    <a href="">
+                        <li>AI Technology</li>
+                    </a>
+                    <a href="">
+                        <li>Partners</li>
+                    </a>
+                </ul>
+        
+                <button class="px-6 py-2 bg-[#20b5c9] cursor-pointer text-white rounded-t-2xl rounded-bl-2xl">
+                    Book a demo
+                </button>
+            </nav>
+        </header>
+
+
+        <!-- Mobile Header -->
+        
+        <header id="mobileHeader"
+            class="fixed top-0 left-0 z-50 flex lg:hidden w-full items-center justify-between px-6 py-5 bg-transparent transition-[background-color,border-radius,box-shadow] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]">
+
+            <a href="/" class="w-[52px]">
+                <img
+                    id="mobileHeaderLogo"
+                    src="./asset/logo-white.png"
+                    alt="Numu Logo"
+                    class="w-full h-auto object-contain">
+            </a>
+
+            <button id="mobileMenuOpen"
+                aria-label="Open navigation"
+                class="flex flex-col gap-[6px] p-2">
+
+                <span class="mobile-hamburger-line h-[2px] w-7 rounded-full bg-white transition-colors duration-500 ease-in-out"></span>
+                <span class="mobile-hamburger-line h-[2px] w-7 rounded-full bg-white transition-colors duration-500 ease-in-out"></span>
+
+            </button>
+        </header>
+
+
+        <!-- Mobile Navigation Overlay -->
+        <div id="mobileMenu" class="fixed inset-0 z-[60] hidden md:hidden overflow-y-auto
+            bg-gradient-to-r from-[#ff7a59] to-[#dd5330]
+            flex flex-col min-h-[100dvh]">
+
+            <!-- Top Bar -->
+            <div class="flex items-center justify-between px-6 py-6 shrink-0">
+
+                <a href="/" class="mobile-menu-item w-[52px]">
+                    <img src="./asset/logo-white.png" alt="Numu Logo" class="w-full h-auto object-contain">
+                </a>
+
+                <button id="mobileMenuClose" aria-label="Close navigation"
+                    class="mobile-menu-item text-white text-5xl font-light leading-none">
+                    &times;
+                </button>
+            </div>
+
+            <!-- Discover Navigation -->
+            <div class="grid grid-cols-2 px-6 pt-20 flex-1">
+
+                <div class="pt-2">
+                    <p class="mobile-menu-label text-white/80 text-lg font-medium">
+                        Discover
+                    </p>
+                </div>
+
+                <nav>
+                    <ul class="flex flex-col gap-2 font-semibold text-white text-xl">
+
+                        <li class="mobile-menu-link"><a href="#home">Home</a></li>
+                        <li class="mobile-menu-link"><a href="#about">About</a></li>
+                        <li class="mobile-menu-link"><a href="#solutions">Solutions</a></li>
+                        <li class="mobile-menu-link"><a href="#products">Products</a></li>
+                        <li class="mobile-menu-link"><a href="#career">Career</a></li>
+                        <li class="mobile-menu-link"><a href="#contact">Contact</a></li>
+
+                    </ul>
+                </nav>
+
+            </div>
+
+            <!-- Bottom Social & Contact Icons -->
+            <div class="mobile-menu-social flex items-center justify-between gap-4 px-6 py-8 shrink-0">
+
+                <!-- Email -->
+                <a href="mailto:info@numu.com" aria-label="Email" class="mobile-menu-link text-white">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="5" width="18" height="14" rx="2" />
+                        <path d="m3 7 9 6 9-6" />
+                    </svg>
+                </a>
+
+                <!-- Phone -->
+                <a href="tel:+0000000000" aria-label="Call Us" class="mobile-menu-link text-white">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M22 16.9v3a2 2 0 0 1-2.2 2
+                        19.8 19.8 0 0 1-8.6-3.1
+                        19.4 19.4 0 0 1-6-6
+                        19.8 19.8 0 0 1-3.1-8.7
+                        A2 2 0 0 1 4.1 2h3
+                        a2 2 0 0 1 2 1.7
+                        c.1 1 .4 2 .7 2.9
+                        a2 2 0 0 1-.5 2.1L8 9.9
+                        a16 16 0 0 0 6 6l1.2-1.3
+                        a2 2 0 0 1 2.1-.5
+                        c.9.3 1.9.6 2.9.7
+                        a2 2 0 0 1 1.8 2.1z" />
+                    </svg>
+                </a>
+
+                <!-- WhatsApp -->
+                <a href="#" aria-label="WhatsApp" class="mobile-menu-link text-white">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20l1.2-5.4A8.4 8.4 0 1 1 21 11.5z" />
+                        <path d="M9 9c.5 2 2 3.5 4 4" />
+                    </svg>
+                </a>
+
+                <!-- Instagram -->
+                <a href="#" aria-label="Instagram" class="mobile-menu-link text-white">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="3" width="18" height="18" rx="5" />
+                        <circle cx="12" cy="12" r="4" />
+                        <circle cx="17.5" cy="6.5" r=".8" fill="currentColor" />
+                    </svg>
+                </a>
+
+                <!-- LinkedIn -->
+                <a href="#" aria-label="LinkedIn" class="mobile-menu-link text-white">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" />
+                        <rect x="2" y="9" width="4" height="12" />
+                        <circle cx="4" cy="4" r="2" />
+                    </svg>
+                </a>
+
+                <!-- Contact -->
+                <a href="#contact" aria-label="Contact" class="mobile-menu-link text-white">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10" />
+                        <path d="M9.1 9a3 3 0 0 1 5.8 1
+                        c0 2-3 3-3 3" />
+                        <path d="M12 17h.01" />
+                    </svg>
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <section>
+            <div class="min-h-screen relative">
+                <div class="absolute top-0 bottom-0 left-0 right-0">
+                    <video src="./asset/hero-bg.mp4" class="w-full h-full object-cover" autoplay loop muted></video>
+                </div>
+                <div class="absolute top-0 bottom-0 left-0 right-0 opacity-20">
+                    <img src="./asset/black-shade.png" alt="" class="h-full w-full object-cover">
+                </div>
+                <div class="h-screen relative flex flex-col md:flex-row justify-center items-start md:justify-between md:items-end px-6 pb-5">
+                    <div class="hidden md:flex flex-col justify-start">
+                        <span
+                            class="border border-[1px] border-[#ffffffb5] bg-[#ffffff1c] solid flex justify-start mr-auto mb-5 px-5 py-3 rounded-3xl backdrop-blur-md bg-[#] text-white">Insurance
+                            Technology Reimagined</span>
+                        <h1 class="text-5xl max-w-[800px] tracking-[-1px] leading-tight text-white text-shadow-xs">Technology Solutions for Insurance Operations and Business Management
+                            </h1>
+                    </div>
+
+                    <div class="hidden md:flex flex-col md:items-end justify-start">
+                        <div class="flex md:flex-col justify-start items-end gap-2 mb-5 md:mb-20">
+                            <div class="flex flex-col gap-2 md:md:w-[200px] text-end backdrop-blur-md p-5 rounded-3xl border border-[#ffffffb5] text-white">
+                                <span class="text-2xl md:text-4xl">$18bn</span>
+                                <span class="text-sm md:text-base">Premiums Handled Annually</span>
+                            </div>
+                            <div class="flex flex-col gap-2 md:w-[200px] text-end backdrop-blur-md p-5 rounded-3xl border border-[#ffffffb5] text-white">
+                                <span class="text-lg md:text-4xl">18</span>
+                                <span class="text-sm md:text-base">Leading Insurers Trust Us</span>
+                            </div>
+                            <div class="flex flex-col gap-2 md:w-[200px] text-end backdrop-blur-md p-5 rounded-3xl border border-[#ffffffb5] text-white">
+                                <span class="text-4xl">150+</span>
+                                <span>Brokers Rely on Us</span>
+                            </div>
+                        </div>
+                        <div class="hidden md:flex relative z-10 justify-start items-center">
+                            <button class="cursor-pointer text-gray-900 flex items-center gap-2 px-4 py-2 rounded-3xl border-[#ffffffb5] border bg-[#fff]">Discover More <span class="w-[30px] h-[30px] flex justify-center items-center bg-gradient-to-r from-[#ff7a59] to-[#dd5330] rounded-full backdrop-blur-lg text-white"><i class="ri-arrow-right-down-line"></i></span></button>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col justify-end md:hidden">
+                        <span
+                            class="border border-[1px] border-[#ffffffb5] bg-[#ffffff1c] solid flex justify-start mr-auto mb-5 px-5 py-3 rounded-3xl backdrop-blur-md bg-[#] text-white">Insurance
+                            Technology Reimagined</span>
+                        <h1 class="text-3xl md:text-5xl max-w-[800px] tracking-[-1px] leading-tight text-white text-shadow-xs">Technology Solutions for Insurance Operations and Business Management
+                            </h1>
+                    </div>
+
+                    <div class="flex md:hidden relative z-10 justify-start items-start w-full mt-5">
+                            <button class="cursor-pointer text-gray-900 flex items-center gap-2 px-4 py-2 rounded-3xl border-[#ffffffb5] border bg-[#fff]">Discover More <span class="w-[30px] h-[30px] flex justify-center items-center bg-gradient-to-r from-[#ff7a59] to-[#dd5330] rounded-full backdrop-blur-lg text-white"><i class="ri-arrow-right-down-line"></i></span></button>
+                        </div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="h-screen relative">
+                <div class="absolute top-0 bottom-0 left-0 right-0 opacity-5">
+                    <img src="./asset/logo.png" alt="" class="w-full h-full object-contain">
+                </div>
+                <div class="h-full relative flex justify-center items-center px-6 pb-5">
+                    <div class="flex flex-col juatify-center items-center">
+                        <span class="mb-5">About Numu</span>
+                        <div>
+                            <p class="md:text-left font-light text-3xl md:text-5xl text-center md:text-start">
+                                <span class="md:pl-34">
+                                    <span class="text-[#ff7a59] font-normal">Numu</span> provides insurers and
+                                    reinsurers
+                                </span>
+                                <span class="max-w-[900px] lg:block">
+                                    with reliable SaaS platforms for underwriting and distribution. Our low-code solutions simplify workflows, reduce operational costs, and improve operational efficiency across insurance processes.
+                                </span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="min-h-screen mb-10 lg:mb-0">
+                <div class="h-full flex flex-col justify-center items-center px-6 pb-5">
+                    <div class="w-full flex flex-col lg:flex-row justify-center lg:justify-between items-center lg:items-end">
+                        <div class="flex flex-col text-center lg:text-start mb-5 lg:mb-0">
+                            <span class="mb-5">Our Approach</span>
+                            <h2 class="text-4xl">
+                                Simplifying Insurance
+                                <span class="block">Through Intelligent Digital Solutions</span>
+                            </h2>
+                        </div>
+                        <div class="max-w-[400px] lg:text-end text-center">
+                            <span>We make insurance simple with smart technology, faster processes, and easy digital solutions for everyone.</span>
+                        </div>
+                    </div>
+
+                    <div class="grid lg:grid-cols-2 w-full mt-10 gap-10">
+                        <div class="w-full">
+                            <div class="w-full shadow-[0_3px_10px_rgb(0,0,0,0.2)] h-[400px] bg-[#000] relative rounded-3xl overflow-hidden">
+                                <img src="./asset/protect.png" alt="" class="w-full h-full object-cover">
+                                <span class="absolute z-10 top-5 left-5 border border-[#fff] backdrop-blur-lg px-4 py-2 rounded-3xl bg-[#fff]">Better Protection</span>
+                            </div>
+                            <p></p>
+                        </div>
+                        <div class="w-full md:flex grid gap-5 justify-between h-[400px]">
+                            <div class="md:w-[50%] h-[200px] mt-auto rounded-3xl bg-gradient-to-r from-[#ff7a59] to-[#dd5330] shadow-[0_3px_10px_rgb(0,0,0,0.2)] px-4 py-5">
+                                <span class="text-2xl flex gap-2 items-center text-white"><span class="text-[#fff]"><i class="ri-brain-ai-3-fill"></i></span>Smart Technology</span>
+                                <p class="mt-5 text-gray-200">Advanced technology that automates processes, improves accuracy, and delivers smarter insurance solutions.</p>
+                            </div>
+                            <div class="md:w-[50%] shadow-[0_3px_10px_rgb(0,0,0,0.2)] h-[200px] rounded-3xl bg-[#000] overflow-hidden relative">
+                                <img src="./asset/seamless-exp.png" alt="" class="w-full h-full object-cover">
+                                <span class="absolute z-10 top-5 left-5 border border-[#fff] backdrop-blur-lg px-4 py-2 rounded-3xl bg-[#fff]">Seamless Experience</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="min-h-screen relative">
+                <div class="absolute inset-0 z-0 flex items-end lg:items-center justify-between
+                                    pointer-events-none select-none text-[clamp(100px,35vw,480px)]
+                                    xl:text-[clamp(200px,150vw,480px)]
+                                    font- text-[#c8d6df40]">
+                    <span>N</span>
+                    <span>u</span>
+                    <span>m</span>
+                    <span>u</span>
+                </div>
+                <div>
+                    <div>
+                        <div class="md:px-6 relative">
+                            <div class="px-6 md:px-0 flex flex-col justify-center mb-10 lg:mb-0 lg:justify-start items-center lg:items-start text-center lg:text-left lg:absolute z-20 top-[20%]">
+                                <span class="">Intelligent Insurance Technology</span>
+                                <h2 class="text-3xl px-2 md:text-5xl tracking-[-1px] mt-5 mb-5 max-w-[500px]">Transforming Insurance<span class="block">
+                                        Through Intelligent <span class="block">Innovation.</span></span></h2>
+                                <p class="max-w-[400px]">Empowering insurers and reinsurers with smarter underwriting, seamless distribution, and next-generation digital solutions.</p>
+                                <div class="mt-10">
+                                    <button
+                                        class="rounded-t-2xl cursor-pointer rounded-bl-2xl bg-[#20b5c9] px-6 py-2 text-white">Discover
+                                        Numu</button>
+                                </div>
+                            </div>
+                            <div class="w-full h-screen relative">
+                                <img src="./asset/numo-agent1.png" alt="" class="w-full h-full object-cover md:object-contain">
+                            </div>
+                            <div></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="absolute z-10 bg-gradient-to-b from-transparent to-white bottom-0 left-0 right-0 h-[300px]">
+                </div>
+            </div>
+        </section>
+
+
+        <section>
+            <div class="min-h-screen bg-gradient-to-r from-[#ff7a59] to-[#dd5330] rounded-t-[50px] md:rounded-t-[100px] relative">
+                <div class="flex flex-col justify-center items-center h-full">
+                    <div class="px-6 pt-20">
+                        <div class="flex flex-col justify-center items-center">
+                            <span
+                                class="text-center mb-10 flex items-center gap-2 border px-6 py-2 border-[#fff] rounded-3xl text-[#f9f9f9ba]">Our
+                                Solution <span
+                                    class="w-[25px] h-[25px] bg-[#fff] text-black flex items-center justify-center rounded-full"><i
+                                        class="ri-git-merge-fill"></i></span></span>
+                            <h2 class="text-center text-3xl md:text-5xl text-white max-w-[700px]">Integrated insurance solutions designed for smarter operations and seamless business processes.</h2>
+                        </div>
+
+                        <div class="grid md:grid-cols-3 mt-10 max-w-[1000px]">
+                            <div>
+                                <p class="text-gray-200">Numu delivers flexible insurance technology solutions that simplify complex workflows, improve operational efficiency, and support seamless business processes. Our platforms help insurers automate tasks, enhance decision-making, and manage operations with greater accuracy and control.</p>
+                            </div>
+                            <div class="w-full h-[200px]">
+                                <img src="./asset/solution-obj.png" alt="numu-solution-obj"
+                                    class="w-full h-full object-contain">
+                            </div>
+                            <div class="text-end">
+                                <p class="text-gray-200">Numu connects insurance systems through seamless integration, enabling efficient data exchange, streamlined distribution, and improved operational visibility. Our technology helps businesses manage processes with greater flexibility and control.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="grid md:grid-cols-2 px-2 gap-y-5 lg:gap-y-0 lg:grid-cols-3 relative z-1 gap-x-5 w-full pb-20 max-w-[900px] mx-auto mt-10">
+                        <div class="w-full h-[300px] bg-[#fff] shadow-[0_3px_10px_rgb(0,0,0,0.2)] rounded-3xl">
+                            <div class="px-4 py-5">
+                                <span class="text-3xl">Intelligent Workflow <span class="bg-gradient-to-r from-[#ff7a59] text-white to-[#dd5330]">Automation</span></span>
+                                <p class="mt-5 text-gray-600">Build and configure complex insurance workflows with flexible low-code platforms, reducing manual processes and operational complexity.</p>
+                            </div>
+                        </div>
+                        <div class="w-full h-[300px] bg-[#fff] shadow-[0_3px_10px_rgb(0,0,0,0.2)] rounded-3xl">
+                            <div class="px-4 py-5">
+                                <span class="text-3xl"><span class="bg-gradient-to-r from-[#ff7a59] text-white to-[#dd5330]">AI-Driven</span> Underwriting</span>
+                                <p class="mt-5 text-gray-600">Build and configure complex insurance workflows with flexible low-code platforms, reducing manual processes and operational complexity.</p>
+                            </div>
+                        </div>
+                        <div class="w-full h-[300px] bg-[#fff] shadow-[0_3px_10px_rgb(0,0,0,0.2)] rounded-3xl">
+                            <div class="px-4 py-5">
+                                <span class="text-3xl">Connected Insurance<span class="bg-gradient-to-r from-[#ff7a59] text-white to-[#dd5330]"> Ecosystem</span></span>
+                                <p class="mt-5 text-gray-600">Build and configure complex insurance workflows with flexible low-code platforms, reducing manual processes and operational complexity.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div
+                    class="absolute bottom-0 left-0 right-0 h-[300px] bg-gradient-to-b from-transparent via-white/50 to-white ">
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="min-h-screen pt-20 bg-gradient-to-b from-transparent to-[#fff]">
+                <div class="h-full flex justify-center items-center">
+                    <div>
+                        <div class="flex justify-center items-center flex-col">
+                            <span class="mb-5">Our Products</span>
+                            <h2 class="text-3xl px-2 md:text-5xl max-w-[700px] text-center">Specialized SaaS Solutions for Insurance</h2>
+                        </div>
+                        <section class="pb-20 lg:pb-20 pt-10 bg-white">
+                        <div class="max-w-7xl mx-auto px-6">
+
+                            <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+
+                                <div class="group border border-gray-200 rounded-[20px] p-7 lg:p-9 hover:border-[#1682ce]/40 transition-all duration-300">
+
+                                    <div class="flex justify-between items-center">
+                                        <span class="text-xs tracking-widest uppercase text-gray-400 font-medium">
+                                            01 / Health
+                                        </span>
+                                        <span class="text-sm text-[#fff] bg-gradient-to-r from-[#20b5c9] to-[#008ea1] px-4 py-2 rounded-full">
+                                            Insurance Platform
+                                        </span>
+                                    </div>
+
+                                    <div class="mt-10 mb-9">
+                                        <h3 class="text-3xl lg:text-[38px] font-semibold tracking-tight text-[#17253a]">
+                                            Health Insurance
+                                        </h3>
+                                        <p class="text-gray-500 text-[15px] leading-7 mt-4 max-w-lg">
+                                            A unified platform for designing health products,
+                                            managing enrollment and streamlining insurance operations.
+                                        </p>
+                                    </div>
+
+                                    <div class="border-t border-gray-200">
+
+                                        <div class="py-5 border-b border-gray-200">
+                                            <span class="text-xs text-gray-400 uppercase tracking-wider">
+                                                Individual & Family
+                                            </span>
+
+                                            <div class="grid grid-cols-2 gap-y-4 gap-x-3 mt-5">
+                                                <span class="text-sm text-[#26364a]">Product Design</span>
+                                                <span class="text-sm text-[#26364a]">Member Enrollment</span>
+                                                <span class="text-sm text-[#26364a]">Eligibility Management</span>
+                                                <span class="text-sm text-[#26364a]">Policy Administration</span>
+                                            </div>
+                                        </div>
+
+                                        <div class="py-5">
+                                            <span class="text-xs text-gray-400 uppercase tracking-wider">
+                                                Group & Corporate
+                                            </span>
+
+                                            <div class="grid grid-cols-2 gap-y-4 gap-x-3 mt-5">
+                                                <span class="text-sm text-[#26364a]">Group Configuration</span>
+                                                <span class="text-sm text-[#26364a]">Benefits Administration</span>
+                                                <span class="text-sm text-[#26364a]">Coverage Management</span>
+                                                <span class="text-sm text-[#26364a]">Renewal Management</span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <a href="#" class="mt-6 pt-5 border-t border-gray-200 flex justify-between items-center text-sm font-semibold text-[#008ea1]">
+                                        Explore Health Platform
+                                        <span class="text-xl group-hover:translate-x-1 text-white w-[30px] h-[30px] rounded-full flex items-center justify-center transition-transform bg-gradient-to-r from-[#20b5c9] to-[#008ea1]">↗</span>
+                                    </a>
+                                </div>
+
+                                <div class="group border border-gray-200 rounded-[20px] p-7 lg:p-9 bg-[#f8f9fb] hover:border-[#1682ce]/40 transition-all duration-300">
+
+                                    <div class="flex justify-between items-center">
+                                        <span class="text-xs tracking-widest uppercase text-gray-400 font-medium">
+                                            02 / Motor
+                                        </span>
+                                        <span class="text-sm text-[#fff] bg-gradient-to-r from-[#ff7a59] to-[#dd5330] px-4 py-2 rounded-full">
+                                            Insurance Platform
+                                        </span>
+                                    </div>
+
+                                    <div class="mt-10 mb-9">
+                                        <h3 class="text-3xl lg:text-[38px] font-semibold tracking-tight text-[#17253a]">
+                                            Motor Insurance
+                                        </h3>
+                                        <p class="text-gray-500 text-[15px] leading-7 mt-4 max-w-lg">
+                                            An integrated environment for managing motor insurance
+                                            products, pricing, distribution and policy lifecycle.
+                                        </p>
+                                    </div>
+
+                                    <div class="border-t border-gray-200">
+
+                                        <div class="grid grid-cols-2">
+
+                                            <div class="py-6 border-b border-r border-gray-200 pr-4">
+                                                <span class="text-xs text-gray-400">01</span>
+                                                <h4 class="text-base font-medium text-[#17253a] mt-3">
+                                                    Product Configuration
+                                                </h4>
+                                                <p class="text-sm text-gray-500 mt-2 leading-6">
+                                                    Adapt coverage, products and insurance rules.
+                                                </p>
+                                            </div>
+
+                                            <div class="py-6 border-b border-gray-200 pl-5">
+                                                <span class="text-xs text-gray-400">02</span>
+                                                <h4 class="text-base font-medium text-[#17253a] mt-3">
+                                                    Risk & Pricing
+                                                </h4>
+                                                <p class="text-sm text-gray-500 mt-2 leading-6">
+                                                    Configure pricing and underwriting decisions.
+                                                </p>
+                                            </div>
+
+                                            <div class="py-6 border-r border-gray-200 pr-4">
+                                                <span class="text-xs text-gray-400">03</span>
+                                                <h4 class="text-base font-medium text-[#17253a] mt-3">
+                                                    Policy Lifecycle
+                                                </h4>
+                                                <p class="text-sm text-gray-500 mt-2 leading-6">
+                                                    Manage issuance, endorsements and renewals.
+                                                </p>
+                                            </div>
+
+                                            <div class="py-6 pl-5">
+                                                <span class="text-xs text-gray-400">04</span>
+                                                <h4 class="text-base font-medium text-[#17253a] mt-3">
+                                                    Digital Distribution
+                                                </h4>
+                                                <p class="text-sm text-gray-500 mt-2 leading-6">
+                                                    Connect partners and distribution channels.
+                                                </p>
+                                            </div>
+
+                                        </div>
+                                    </div>
+
+                                    <a href="#" class="mt-6 pt-5 border-t border-gray-200 flex justify-between items-center text-sm font-semibold text-[#dd5330]">
+                                        Explore Motor Platform
+                                        <span class="text-xl group-hover:translate-x-1 text-white w-[30px] h-[30px] rounded-full flex items-center justify-center transition-transform bg-gradient-to-r from-[#ff7a59] to-[#dd5330]">↗</span>
+                                    </a>
+                                </div>
+
+                            </div>
+                        </div>
+                        </section>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="min-h-screen">
+                <div class="h-full flex justify-center items-center">
+                    <div class="grid lg:grid-cols-2 px-6 gap-10">
+                        <div class="md:border-r md:pr-10">
+                            <div class="flex flex-col justify-center items-center text-center lg:justify-start lg:items-start lg:text-left">
+                                <span class="">AI Capabilities</span>
+                                <h2 class="text-3xl px-2 md:text-5xl mt-5 mb-5">AI-Powered Underwriting</h2>
+                                <p>Harness the power of artificial intelligence to enhance risk assessment and optimize
+                                    underwriting
+                                    processes.
+                                </p>
+                            </div>
+                            <div class="mt-10 shadow-[0_3px_10px_rgb(0,0,0,0.2)] h-[500px] rounded-t-[70px] rounded-bl-[70px] overflow-hidden">
+                                <img src="./asset/AI-Powered Underwriting Panel.png" alt="ai-powered-underwriting"
+                                    class="w-full h-full object-cover">
+                            </div>
+                        </div>
+
+                        <div class="grid md:grid-cols-2 gap-x-5 gap-y-5 lg:gap-y-0">
+                            <div class="w-full h-[330px] shadow-[0px_2px_3px_-1px_rgba(0,0,0,0.1),0px_1px_0px_0px_rgba(25,28,33,0.02),0px_0px_0px_1px_rgba(25,28,33,0.08)] bg-gray-200 rounded-3xl md:rounded-br-[0px] md:rounded-t-[50px] md:rounded-bl-[50px] px-5 py-10">
+                                <h4 class="text-3xl">Intelligent Risk Assessment</h4>
+                                <p class="mt-5">AI analyses applicant data to identify risk factors and support accurate underwriting decisions.</p>
+                            </div>
+                            <div class="w-full h-[330px] shadow-[0px_2px_3px_-1px_rgba(0,0,0,0.1),0px_1px_0px_0px_rgba(25,28,33,0.02),0px_0px_0px_1px_rgba(25,28,33,0.08)] bg-gray-200 md:rounded-t-[50px] md:rounded-br-[50px] md:rounded-bl-[0px] rounded-3xl px-5 py-10">
+                                <h4 class="text-3xl">Automated Decision-Making</h4>
+                                <p class="mt-5">Streamline underwriting workflows with intelligent automation and reduce manual intervention.</p>
+                            </div>
+                            <div class="w-full h-[330px] shadow-[0px_2px_3px_-1px_rgba(0,0,0,0.1),0px_1px_0px_0px_rgba(25,28,33,0.02),0px_0px_0px_1px_rgba(25,28,33,0.08)] bg-gray-200 md:rounded-b-[50px] rounded-3xl md:rounded-tr-[0px] md:rounded-tl-[50px] px-5 py-10">
+                                <h4 class="text-3xl">Accurate Risk Pricing</h4>
+                                <p class="mt-5">Evaluate risk profiles and support consistent, data-driven insurance pricing.</p>
+                            </div>
+                            <div class="w-full h-[330px] shadow-[0px_2px_3px_-1px_rgba(0,0,0,0.1),0px_1px_0px_0px_rgba(25,28,33,0.02),0px_0px_0px_1px_rgba(25,28,33,0.08)] bg-gray-200 md:rounded-b-[50px] md:rounded-tl-[0px] rounded-3xl md:rounded-tr-[50px] px-5 py-10">
+                                <h4 class="text-3xl">Real-Time Data Analysis</h4>
+                                <p class="mt-5">Process large datasets efficiently to deliver faster insights and informed decisions.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="h-[100svh] relative bg-[linear-gradient(180deg,#EAF3F0_0%,#C6DFD9_14%,#83B8AD_30%,#478C82_48%,#24544D_68%,#102A26_84%,#071310_100%)] mt-20">
+                <div class="h-full">
+                    <div class="h-full">
+                        
+                        <div class="flex flex-col justify-center items-center h-full">
+                            <div class="hidden md:flex mb-20 flex-col justify-center items-center text-center">
+                                <span class="text-5xl text-white bg-gradient-to- text-shadow-xs from-transparent via-[#20b5c98c] to-[008ea1] px-4 py-2">Data Protection</span>
+                                <p class="mt-2 text-gray-200 max-w-[700px]">Numu ensures your data remains secure through advanced protection systems and robust security protocols. We safeguard sensitive information while maintaining privacy, trust, and compliance.</p>
+                            </div>
+                            <div class="md:flex justify-center grid gap-5 md:gap-10">
+                                <div>
+                                    <span class="text-3xl lg:text-5xl text-white flex flex-col items-end">Protecting What<span class="block">Most Matters</span></span>
+                                </div>
+                                <div class="w-auto h-[250px]">
+                                    <img src="./asset/circle-obj1.png" alt="" class="w-full h-full object-contain">
+                                </div>
+                                <div class="mt-auto">
+                                    <span class="text-3xl lg:text-5xl text-white flex flex-col items-start">Securing Every <span class="block">Layer of Data</span></span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="h-screen">
+                <div class="h-full w-full flex flex-col justify-center items-center">
+                    <div class="text-center">
+                        <span>Who We Work With</span>
+                        <h2 class="text-3xl px-2 md:text-5xl mt-3 max-w-[700px]">Trusted by Leading Insurers and Reinsurers</h2>
+                    </div>
+
+                    <div class="mt-10 max-w-[900px] mx-auto w-full overflow-hidden">
+                        <div id="logoTrack" class="flex w-max">
+
+                            <div class="logo-group flex shrink-0 items-center gap-20 pr-20">
+                                <div class="w-[60px] shrink-0">
+                                    <img src="./asset/logos/al-buhaira-national-insurance.jpeg"
+                                        class="w-full h-full object-contain" alt="Logo">
+                                </div>
+
+                                <div class="w-[150px] shrink-0">
+                                    <img src="./asset/logos/Al_Ittihad_Al_Watani_Blue-logo.svg"
+                                        class="w-full h-full object-contain" alt="Logo">
+                                </div>
+
+                                <div class="w-[110px] shrink-0">
+                                    <img src="./asset/logos/dni-logo.png"
+                                        class="w-full h-full object-contain" alt="Logo">
+                                </div>
+
+                                <div class="w-[110px] shrink-0">
+                                    <img src="./asset/logos/dubai-insurance.jpeg"
+                                        class="w-full h-full object-contain" alt="Logo">
+                                </div>
+
+                                <div class="w-[60px] shrink-0">
+                                    <img src="./asset/logos/medgulflebanon-logo.jpeg"
+                                        class="w-full h-full object-contain" alt="Logo">
+                                </div>
+
+                                <div class="w-[110px] shrink-0">
+                                    <img src="./asset/logos/orient-takaful (1).jpg"
+                                        class="w-full h-full object-contain" alt="Logo">
+                                </div>
+
+                                <div class="w-[160px] shrink-0">
+                                    <img src="./asset/logos/rak-insurance.png"
+                                        class="w-full h-full object-contain" alt="Logo">
+                                </div>
+
+                                <div class="w-[60px] shrink-0">
+                                    <img src="./asset/logos/takaful-emarat.png"
+                                        class="w-full h-full object-contain" alt="Logo">
+                                </div>
+
+                                <div class="w-[60px] shrink-0">
+                                    <img src="./asset/logos/al-buhaira-national-insurance.jpeg"
+                                        class="w-full h-full object-contain" alt="Logo">
+                                </div>
+
+                                <div class="w-[60px] shrink-0">
+                                    <img src="./asset/logos/al-buhaira-national-insurance.jpeg"
+                                        class="w-full h-full object-contain" alt="Logo">
+                                </div>
+                            </div>
+
+                            <div class="logo-group flex shrink-0 items-center gap-20 pr-20" aria-hidden="true"></div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="mb-20">
+                <div class="flex h-full flex-col justify-center items-center">
+                    <div class="px-2">
+                        <h2 class="max-w-[700px] text-3xl md:text-5xl text-center leading-tight">A smarter way to <span
+                                class="bg-[#ff7a59] text-[#fff] px-2">protect</span> what
+                            <span class="bg-[#20b5c9] text-white mr-2 rounded-full text-xl md:text-5xl p-2"><i
+                                    class="ri-user-heart-line"></i></span>matters most in your life.
+                        </h2>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="min-h-screen mb-4">
+            <div class="relative h-screen w-[98%] mx-auto rounded-[40px] md:rounded-[100px] overflow-hidden">
+                <div class="absolute top-0 bottom-0 left-0 right-0">
+                    <img src="./asset/get-in-touch.png" alt="" class="w-full h-full object-cover">
+                </div>
+                <div class="absolute top-0 bottom-0 left-0 right-0 opacity-50 md:opacity-30">
+                    <img src="./asset/black-shade.png" alt="" class="w-full h-full object-cover">
+                </div>
+                <div class="relative h-full flex flex-col justify-end pb-10 items-center">
+                    <div class="flex flex-col md:flex-row items-center gap-3">
+                        <div class="flex items-center -space-x-3">
+                            <img src="./asset/profile1.jpg"
+                                class="w-9 h-9 rounded-full object-cover border-2 border-white"
+                                alt="Customer">
+
+                            <img src="./asset/profile2.jpg"
+                                class="w-9 h-9 rounded-full object-cover border-2 border-white"
+                                alt="Customer">
+
+                            <img src="./asset/profile3.jpg"
+                                class="w-9 h-9 rounded-full object-cover border-2 border-white"
+                                alt="Customer">
+
+                            <img src="./asset/profile4.jpg"
+                                class="w-9 h-9 rounded-full object-cover border-2 border-white"
+                                alt="Customer">
+                        </div>
+                        <span class="text-white text-sm whitespace-nowrap">
+                            Trusted by insurers and partners
+                        </span>
+                        <div class="flex items-center gap-1 text-yellow-400">
+                            <i class="ri-star-fill"></i>
+                            <i class="ri-star-fill"></i>
+                            <i class="ri-star-fill"></i>
+                            <i class="ri-star-fill"></i>
+                            <i class="ri-star-fill"></i>
+                        </div>
+                    </div>
+                    <div class="mt-2 px-2">
+                        <h2 class="text-3xl md:text-5xl max-w-[700px] text-center text-white">Insurance solutions that move your business forward.</h2>
+                    </div>
+                    <div class="mt-5">
+                        <button class="text-gray-900 cursor-pointer flex items-center gap-2 px-4 py-2 rounded-3xl border-[#ffffffb5] border bg-[#fff]">Discover More <span class="w-[30px] h-[30px] text-white flex justify-center items-center bg-gradient-to-r from-[#ff7a59] to-[#dd5330] rounded-full backdrop-blur-lg"><i class="ri-arrow-right-up-line"></i></span></button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <footer class="w-full overflow-hidden bg-gradient-to-r from-[#ff7a59] to-[#dd5330] pt-16">
+
+            
+            <div class="max-w-[1500px] mx-auto px-4 md:px-8">
+
+                <div class="px-8 md:px-14 pb-6 text-white">
+
+                    <div class="grid grid-cols-2 md:grid-cols-5 gap-10 md:gap-8">
+
+                        <div class="col-span-2 md:col-span-1">
+                            <h2 class="text-2xl md:text-3xl font-medium leading-tight">
+                                Start your journey<br>
+                                with Numu
+                            </h2>
+
+                            <p class="text-white/60 text-sm mt-4 leading-relaxed">
+                                Smarter insurance solutions, designed around your needs.
+                            </p>
+
+                            <a href="#contact"
+                                class="inline-flex mt-6 px-5 py-3 rounded-md bg-[#20b5c9] hover:text-[#000] text-[#fff] text-sm font-medium hover:bg-white transition-colors">
+                                Contact Us
+                            </a>
+                        </div>
+
+                        <div>
+                            <h3 class="text-base font-semibold mb-5">Solutions</h3>
+
+                            <ul class="space-y-3 text-sm text-white/65">
+                                <li><a href="#" class="hover:text-white transition">Health Insurance</a></li>
+                                <li><a href="#" class="hover:text-white transition">Life Insurance</a></li>
+                                <li><a href="#" class="hover:text-white transition">AI Underwriting</a></li>
+                                <li><a href="#" class="hover:text-white transition">Claims Analysis</a></li>
+                                <li><a href="#" class="hover:text-white transition">Risk Assessment</a></li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <h3 class="text-base font-semibold mb-5">Company</h3>
+
+                            <ul class="space-y-3 text-sm text-white/65">
+                                <li><a href="#" class="hover:text-white transition">About Us</a></li>
+                                <li><a href="#" class="hover:text-white transition">Our Team</a></li>
+                                <li><a href="#" class="hover:text-white transition">How It Works</a></li>
+                                <li><a href="#" class="hover:text-white transition">Careers</a></li>
+                                <li><a href="#" class="hover:text-white transition">Contact</a></li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <h3 class="text-base font-semibold mb-5">Resources</h3>
+
+                            <ul class="space-y-3 text-sm text-white/65">
+                                <li><a href="#" class="hover:text-white transition">Guides</a></li>
+                                <li><a href="#" class="hover:text-white transition">FAQs</a></li>
+                                <li><a href="#" class="hover:text-white transition">Privacy Policy</a></li>
+                                <li><a href="#" class="hover:text-white transition">Terms</a></li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <h3 class="text-base font-semibold mb-5">Social</h3>
+
+                            <ul class="space-y-3 text-sm text-white/65">
+                                <li><a href="#" class="hover:text-white transition">LinkedIn</a></li>
+                                <li><a href="#" class="hover:text-white transition">Instagram</a></li>
+                                <li><a href="#" class="hover:text-white transition">Facebook</a></li>
+                                <li><a href="#" class="hover:text-white transition">YouTube</a></li>
+                            </ul>
+                        </div>
+
+                    </div>
+
+                    <div class="w-full h-px bg-white/15 my-12"></div>
+
+                    <div class="relative w-full flex justify-center items-center overflow-hidden select-none">
+                        <div class="lg:w-[220px] h-auto opacity-50">
+                            <img src="./asset/logo-white.png" alt="" class="w-full h-full object-contain">
+                        </div>
+                        <div class="flex items-center justify-center whitespace-nowrap
+                        text-[clamp(100px,22vw,340px)]
+                        font-normal tracking-[-0.07em]
+                        leading-[0.85] text-[#fff]/50">
+
+                            <span>Numu</span>
+
+                        </div>
+
+                    </div>
+
+                    <div
+                        class="mt-12 flex flex-col md:flex-row justify-between items-center gap-5 text-xs text-white/50">
+
+                        <a href="#" class="hover:text-white transition">
+                            Privacy Policy
+                        </a>
+
+                        <p>
+                            © <span id="copyrightYear"></span> Numu. All Rights Reserved.
+                        </p>
+
+                        <a href="#" class="hover:text-white transition">
+                            Terms & Conditions
+                        </a>
+
+                    </div>
+
+                </div>
+            </div>
+
+        </footer>
+
+        <script>
+
+            const mobileMenu = document.getElementById("mobileMenu");
+            const mobileMenuOpen = document.getElementById("mobileMenuOpen");
+            const mobileMenuClose = document.getElementById("mobileMenuClose");
+
+            let mobileMenuTimeline;
+
+            function openMobileMenu() {
+                mobileMenu.classList.remove("hidden");
+                document.body.classList.add("overflow-hidden");
+
+                gsap.set(".mobile-menu-item, .mobile-menu-label, .mobile-menu-link", {
+                    y: 35,
+                    opacity: 0
+                });
+
+                mobileMenuTimeline = gsap.timeline();
+
+                mobileMenuTimeline
+                    .to(".mobile-menu-item", {
+                        y: 0,
+                        opacity: 1,
+                        duration: 0.65,
+                        stagger: 0.1,
+                        ease: "power3.out"
+                    })
+                    .to(".mobile-menu-label", {
+                        y: 0,
+                        opacity: 1,
+                        duration: 0.6,
+                        stagger: 0.12,
+                        ease: "power3.out"
+                    }, "-=0.3")
+                    .to(".mobile-menu-link", {
+                        y: 0,
+                        opacity: 1,
+                        duration: 0.65,
+                        stagger: 0.055,
+                        ease: "power3.out"
+                    }, "-=0.35");
+            }
+
+            function closeMobileMenu() {
+                gsap.to(mobileMenu, {
+                    opacity: 0,
+                    duration: 0.3,
+                    ease: "power2.in",
+                    onComplete: () => {
+                        mobileMenu.classList.add("hidden");
+                        gsap.set(mobileMenu, { opacity: 1 });
+                        document.body.classList.remove("overflow-hidden");
+                    }
+                });
+            }
+
+            mobileMenuOpen.addEventListener("click", openMobileMenu);
+            mobileMenuClose.addEventListener("click", closeMobileMenu);
+
+            document.querySelectorAll("#mobileMenu a").forEach(link => {
+                link.addEventListener("click", closeMobileMenu);
+            });
+
+            document.addEventListener("keydown", event => {
+                if (event.key === "Escape" && !mobileMenu.classList.contains("hidden")) {
+                    closeMobileMenu();
+                }
+            });
+
+        </script>
+
+        <script>
+            document.getElementById("copyrightYear").textContent =
+                new Date().getFullYear();
+          
+
+            const header = document.getElementById("mainHeader");
+            const logo = document.getElementById("headerLogo");
+            const nav = document.getElementById("headerNav");
+
+            let isScrolled = false;
+
+            window.addEventListener("scroll", () => {
+
+                const shouldScroll = window.scrollY > 0;
+
+                if (shouldScroll === isScrolled) return;
+
+                isScrolled = shouldScroll;
+
+                if (isScrolled) {
+
+                    header.classList.add(
+                        "max-w-[900px]",
+                        "bg-white",
+                        "shadow-lg",
+                        "rounded-2xl",
+                        "top-4"
+                    );
+
+                    header.classList.remove("bg-transparent");
+
+                    logo.src = "./asset/logo.png";
+
+                    nav.classList.replace("text-white", "text-gray-900");
+
+                } else {
+
+                    header.classList.remove(
+                        "max-w-[900px]",
+                        "bg-white",
+                        "shadow-lg",
+                        "rounded-2xl",
+                        "top-4"
+                    );
+
+                    header.classList.add("bg-transparent");
+
+                    logo.src = "./asset/logo-white.png";
+
+                    nav.classList.replace("text-gray-900", "text-white");
+                }
+
+            }, { passive: true });
+
+
+            // Mobile Header
+            
+const mobileHeader = document.getElementById("mobileHeader");
+const mobileLogo = document.getElementById("mobileHeaderLogo");
+const mobileHamburgerLines = mobileHeader.querySelectorAll(".mobile-hamburger-line");
+
+let isMobileScrolled = false;
+
+const mobileLogoWhite = "./asset/logo-white.png";
+const mobileLogoDark = "./asset/logo.png";
+
+function updateMobileHeader() {
+
+    const shouldScroll = window.scrollY > 0;
+
+    if (shouldScroll === isMobileScrolled) return;
+
+    isMobileScrolled = shouldScroll;
+
+    // Smooth header background and shape
+    mobileHeader.classList.toggle("bg-white", isMobileScrolled);
+    mobileHeader.classList.toggle("bg-transparent", !isMobileScrolled);
+    mobileHeader.classList.toggle("shadow-md", isMobileScrolled);
+    mobileHeader.classList.toggle("rounded-b-3xl", isMobileScrolled);
+
+    // Smooth hamburger colour transition
+    mobileHamburgerLines.forEach(line => {
+        line.classList.toggle("bg-black", isMobileScrolled);
+        line.classList.toggle("bg-white", !isMobileScrolled);
+    });
+
+    // Smooth logo transition
+    gsap.to(mobileLogo, {
+        opacity: 0,
+        scale: 0.94,
+        duration: 0.18,
+        ease: "power2.in",
+        onComplete: () => {
+
+            mobileLogo.src = isMobileScrolled
+                ? mobileLogoDark
+                : mobileLogoWhite;
+
+            gsap.to(mobileLogo, {
+                opacity: 1,
+                scale: 1,
+                duration: 0.35,
+                ease: "power3.out"
+            });
+
+        }
+    });
+}
+
+window.addEventListener("scroll", updateMobileHeader, {
+    passive: true
+});
+
+
+        </script>
+
+
+
+    </div>
+
+
+
+    <script>
+        const track = document.getElementById("logoTrack");
+
+        const firstGroup = track.querySelector(".logo-group");
+        const secondGroup = track.querySelector(".logo-group:last-child");
+
+        // Duplicate the first group
+        secondGroup.innerHTML = firstGroup.innerHTML;
+
+        let position = 0;
+        let speed = 50; // Pixels per second
+        let previousTime = 0;
+        let groupWidth = 0;
+
+        function updateWidth() {
+            groupWidth = firstGroup.offsetWidth;
+        }
+
+        updateWidth();
+
+        window.addEventListener("resize", updateWidth);
+
+        function animate(time) {
+
+            if (!previousTime) previousTime = time;
+
+            const delta = (time - previousTime) / 1000;
+
+            previousTime = time;
+
+            position += speed * delta;
+
+            if (position >= groupWidth) {
+                position -= groupWidth;
+            }
+
+            track.style.transform = `translate3d(-${position}px, 0, 0)`;
+
+            requestAnimationFrame(animate);
+        }
+
+        requestAnimationFrame(animate);
+    </script>
+
+    <!-- GSAP, ScrollTrigger, SplitType & Lenis (CDN) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.7/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.7/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/split-type@0.3.4/umd/index.min.js"></script>
+    <script src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js"></script>
+
+    <!-- Isolated GSAP Per-Line Masked Text Reveal System -->
+    <script>
+        (() => {
+            "use strict";
+
+            const CONFIG = {
+                yPercentFrom: 120,
+                yPercentTo: 0,
+                duration: 0.9,
+                ease: "power4.out",
+                stagger: 0.045,
+                triggerStart: "top 90%",
+                resizeDebounce: 220,
+                boxDuration: 1.0,
+                boxEase: "power4.out",
+                imageDuration: 1.25,
+                imageEase: "power3.inOut",
+                imageScaleFrom: 1.12,
+                mediaTriggerStart: "top 88%"
+            };
+
+            const CLIP_PRESETS = {
+                boxBottom: {
+                    from: "inset(100% 0% 0% 0%)",
+                    to: "inset(0% 0% 0% 0%)"
+                },
+                boxLeft: {
+                    from: "inset(0% 100% 0% 0%)",
+                    to: "inset(0% 0% 0% 0%)"
+                },
+                boxRight: {
+                    from: "inset(0% 0% 0% 100%)",
+                    to: "inset(0% 0% 0% 0%)"
+                },
+                polyUp: {
+                    from: "polygon(0% 100%, 100% 100%, 100% 100%, 0% 100%)",
+                    to: "polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)"
+                },
+                polyLeft: {
+                    from: "polygon(0% 0%, 0% 0%, 0% 100%, 0% 100%)",
+                    to: "polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)"
+                },
+                polyRight: {
+                    from: "polygon(100% 0%, 100% 0%, 100% 100%, 100% 100%)",
+                    to: "polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)"
+                },
+                polyDiagonal: {
+                    from: "polygon(0% 100%, 0% 100%, 0% 100%, 0% 100%)",
+                    to: "polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)"
+                }
+            };
+
+            const prefersReducedMotion =
+                window.matchMedia &&
+                window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+            if (prefersReducedMotion) return;
+
+            const q = (root, sel) => (root ? root.querySelector(sel) : null);
+            const qa = (root, sel) => (root ? Array.from(root.querySelectorAll(sel)) : []);
+
+            /**
+             * Tracks every target block so resize can cleanly re-split ONLY
+             * elements that have not yet been fully revealed.
+             */
+            const entries = [];
+            const mediaTargets = [];
+            let batchTriggers = [];
+            let mediaTriggers = [];
+            let lenisInstance = null;
+            let lenisTickFn = null;
+            let lastWidth = window.innerWidth;
+            let resizeTimer = null;
+
+            /**
+             * Wraps an element's existing children inside a single overflow-hidden
+             * line mask without altering classes, IDs, icons, or inline spans.
+             */
+            function wrapSingleMask(el, inline) {
+                if (!el) return null;
+                const originalHTML = el.innerHTML;
+
+                const mask = document.createElement("span");
+                mask.className = inline
+                    ? "numu-line-mask numu-line-mask--inline"
+                    : "numu-line-mask";
+
+                const inner = document.createElement("span");
+                inner.className = "numu-line-inner";
+
+                while (el.firstChild) {
+                    inner.appendChild(el.firstChild);
+                }
+
+                mask.appendChild(inner);
+                el.appendChild(mask);
+
+                return {
+                    el,
+                    mode: "single",
+                    inline: Boolean(inline),
+                    originalHTML,
+                    splitInstance: null,
+                    lines: [inner],
+                    revealedCount: 0,
+                    fullyRevealed: false,
+                    reverted: false
+                };
+            }
+
+            /**
+             * Wraps only direct non-empty text nodes inside buttons/links/badges
+             * while preserving exact leading/trailing whitespace around icons.
+             */
+            function wrapTextNodesMask(el) {
+                if (!el) return null;
+                const lines = [];
+
+                Array.from(el.childNodes).forEach((node) => {
+                    if (node.nodeType === Node.TEXT_NODE && node.textContent.trim().length > 0) {
+                        const raw = node.textContent;
+                        const leading = raw.match(/^\s*/)[0];
+                        const trailing = raw.match(/\s*$/)[0];
+                        const core = raw.trim();
+
+                        const frag = document.createDocumentFragment();
+                        if (leading) frag.appendChild(document.createTextNode(leading));
+
+                        const mask = document.createElement("span");
+                        mask.className = "numu-line-mask numu-line-mask--inline";
+
+                        const inner = document.createElement("span");
+                        inner.className = "numu-line-inner";
+                        inner.textContent = core;
+
+                        mask.appendChild(inner);
+                        frag.appendChild(mask);
+
+                        if (trailing) frag.appendChild(document.createTextNode(trailing));
+
+                        el.replaceChild(frag, node);
+                        lines.push(inner);
+                    }
+                });
+
+                if (lines.length === 0) return null;
+
+                return {
+                    el,
+                    mode: "textnodes",
+                    inline: true,
+                    splitInstance: null,
+                    lines,
+                    fullyRevealed: false
+                };
+            }
+
+            /**
+             * Masks each direct child line inside flex-col statements (e.g. Data Protection)
+             * so flex alignment (items-end / items-start) stays 100% unchanged.
+             */
+            function wrapFlexLinesMask(el) {
+                if (!el) return null;
+                const lines = [];
+
+                Array.from(el.childNodes).forEach((node) => {
+                    if (node.nodeType === Node.TEXT_NODE && node.textContent.trim().length > 0) {
+                        const mask = document.createElement("span");
+                        mask.className = "numu-line-mask";
+                        const inner = document.createElement("span");
+                        inner.className = "numu-line-inner";
+                        inner.textContent = node.textContent.trim();
+                        mask.appendChild(inner);
+                        el.replaceChild(mask, node);
+                        lines.push(inner);
+                    } else if (node.nodeType === Node.ELEMENT_NODE) {
+                        const mask = document.createElement("span");
+                        mask.className = "numu-line-mask";
+                        const inner = document.createElement("span");
+                        inner.className = "numu-line-inner";
+                        while (node.firstChild) {
+                            inner.appendChild(node.firstChild);
+                        }
+                        mask.appendChild(inner);
+                        node.appendChild(mask);
+                        lines.push(inner);
+                    }
+                });
+
+                if (lines.length === 0) return null;
+
+                return {
+                    el,
+                    mode: "flexlines",
+                    inline: false,
+                    splitInstance: null,
+                    lines,
+                    fullyRevealed: false
+                };
+            }
+
+            /**
+             * Wraps each rendered line from SplitType in its own overflow-hidden
+             * mask (.numu-line-mask > .numu-line-inner). Only runs SplitType on
+             * true block-level elements without icons/flex layouts to guarantee
+             * zero layout shift.
+             */
+            function splitElementLines(el) {
+                if (!el) return null;
+
+                const computedDisplay = window.getComputedStyle(el).display;
+                const isBlockContainer =
+                    computedDisplay === "block" || computedDisplay === "list-item";
+                const hasEmbeddedMedia = Boolean(el.querySelector("i, svg, button"));
+
+                if (typeof SplitType === "undefined" || !isBlockContainer || hasEmbeddedMedia) {
+                    const isInline =
+                        computedDisplay === "inline" || computedDisplay === "inline-block";
+                    return wrapSingleMask(el, isInline);
+                }
+
+                const splitInstance = new SplitType(el, {
+                    types: "lines",
+                    tagName: "span",
+                    lineClass: "numu-line-inner"
+                });
+
+                const splitLines = splitInstance.lines || [];
+                if (splitLines.length === 0) {
+                    splitInstance.revert();
+                    return wrapSingleMask(el, false);
+                }
+
+                // Wrap every individual rendered line in its own overflow-hidden mask
+                // and clear SplitType's inline textAlign/width so responsive CSS governs alignment.
+                splitLines.forEach((lineEl) => {
+                    if (!lineEl.parentNode) return;
+                    lineEl.style.textAlign = "";
+                    lineEl.style.width = "";
+
+                    const mask = document.createElement("span");
+                    mask.className = "numu-line-mask";
+                    lineEl.parentNode.insertBefore(mask, lineEl);
+                    mask.appendChild(lineEl);
+                });
+
+                return {
+                    el,
+                    mode: "split",
+                    inline: false,
+                    splitInstance,
+                    lines: splitLines,
+                    fullyRevealed: false
+                };
+            }
+
+            /**
+             * Safely splits an element using the entry's configured mode.
+             */
+            function createEntry(el, mode, inline = false) {
+                if (!el) return null;
+                // Avoid double-wrapping an element already registered
+                if (entries.some((e) => e.el === el)) return null;
+
+                let entry = null;
+                if (mode === "split") {
+                    entry = splitElementLines(el);
+                } else if (mode === "textnodes") {
+                    entry = wrapTextNodesMask(el);
+                } else if (mode === "flexlines") {
+                    entry = wrapFlexLinesMask(el);
+                } else {
+                    entry = wrapSingleMask(el, inline);
+                }
+
+                if (!entry) return null;
+
+                // Link each line back to its owning entry for clean lifecycle tracking
+                entry.lines.forEach((lineEl) => {
+                    lineEl._numuEntry = entry;
+                    lineEl._numuRevealed = false;
+                });
+
+                entries.push(entry);
+                return entry;
+            }
+
+            /**
+             * Collects all target elements across every section of the Numu site
+             * without modifying existing layout, classes, IDs, or interactions.
+             */
+            function buildEntries() {
+                const wrapper = document.querySelector("body > div");
+                if (!wrapper) return;
+
+                const headerEl = q(wrapper, "#mainHeader");
+                const sections = qa(wrapper, ":scope > section");
+                const footerEl = q(wrapper, ":scope > footer");
+
+                // 1. HEADER
+                if (headerEl) {
+                    qa(headerEl, "#headerNav a li").forEach((el) => createEntry(el, "single", true));
+                    createEntry(q(headerEl, "nav > button"), "textnodes", true);
+                }
+
+                // 2. HERO (Desktop + Mobile)
+                const heroSection = sections[0];
+                if (heroSection) {
+                    createEntry(q(heroSection, ".hidden.md\\:flex > span"), "single", true);
+                    createEntry(q(heroSection, ".hidden.md\\:flex > h1"), "split");
+                    qa(heroSection, ".hidden.md\\:flex .backdrop-blur-md.rounded-3xl > span").forEach((el) =>
+                        createEntry(el, "single", false)
+                    );
+                    createEntry(q(heroSection, ".hidden.md\\:flex button"), "textnodes", true);
+
+                    createEntry(q(heroSection, ".flex.flex-col.justify-end.md\\:hidden > span"), "single", true);
+                    createEntry(q(heroSection, ".flex.flex-col.justify-end.md\\:hidden > h1"), "split");
+                    createEntry(q(heroSection, ".flex.md\\:hidden button"), "textnodes", true);
+                }
+
+                // 3. ABOUT (Split each child span independently to preserve md:pl-34, colored Numu, and lg:block)
+                const aboutSection = sections[1];
+                if (aboutSection) {
+                    createEntry(q(aboutSection, ".flex-col > span"), "single", true);
+                    const aboutP = q(aboutSection, "p");
+                    if (aboutP) {
+                        const childSpans = qa(aboutP, ":scope > span");
+                        if (childSpans.length > 0) {
+                            childSpans.forEach((span) => createEntry(span, "split"));
+                        } else {
+                            createEntry(aboutP, "split");
+                        }
+                    }
+                }
+
+                // 4. OUR APPROACH
+                const approachSection = sections[2];
+                if (approachSection) {
+                    createEntry(q(approachSection, ".flex-col.text-center > span"), "single", true);
+                    createEntry(q(approachSection, "h2"), "split");
+                    createEntry(q(approachSection, ".max-w-\\[400px\\]"), "split");
+                    createEntry(
+                        q(approachSection, ".grid.lg\\:grid-cols-2 > div:first-child .rounded-3xl > span"),
+                        "single",
+                        true
+                    );
+                    createEntry(q(approachSection, ".bg-gradient-to-r > span"), "single", true);
+                    createEntry(q(approachSection, ".bg-gradient-to-r > p"), "split");
+                    createEntry(q(approachSection, ".md\\:flex.grid > div:last-child > span"), "single", true);
+                }
+
+                // 5. INTELLIGENT INSURANCE TECHNOLOGY
+                const intelligentSection = sections[3];
+                if (intelligentSection) {
+                    const box = q(intelligentSection, ".px-6.md\\:px-0");
+                    if (box) {
+                        createEntry(q(box, ":scope > span"), "single", true);
+                        createEntry(q(box, "h2"), "split");
+                        createEntry(q(box, "p"), "split");
+                        createEntry(q(box, "button"), "textnodes", true);
+                    }
+                }
+
+                // 6. OUR SOLUTIONS
+                const solutionsSection = sections[4];
+                if (solutionsSection) {
+                    const headerBlock = q(solutionsSection, ".px-6.pt-20");
+                    if (headerBlock) {
+                        createEntry(q(headerBlock, ".flex-col > span"), "textnodes", true);
+                        createEntry(q(headerBlock, "h2"), "split");
+                        qa(headerBlock, ".grid.md\\:grid-cols-3 p").forEach((p) => createEntry(p, "split"));
+                    }
+                    const cardsGrid = q(solutionsSection, ".grid.md\\:grid-cols-2.px-2");
+                    if (cardsGrid) {
+                        qa(cardsGrid, ":scope > div").forEach((card) => {
+                            createEntry(q(card, ".px-4.py-5 > span"), "split");
+                            createEntry(q(card, ".px-4.py-5 > p"), "split");
+                        });
+                    }
+                }
+
+                // 7. OUR PRODUCTS
+                const productsSection = sections[5];
+                if (productsSection) {
+                    const topHeader = q(productsSection, ".flex.justify-center.items-center.flex-col");
+                    if (topHeader) {
+                        createEntry(q(topHeader, ":scope > span"), "single", true);
+                        createEntry(q(topHeader, "h2"), "split");
+                    }
+                    qa(productsSection, ".grid.grid-cols-1.lg\\:grid-cols-2 > .group").forEach((card) => {
+                        qa(card, ":scope > div:first-child > span").forEach((el) =>
+                            createEntry(el, "single", true)
+                        );
+                        createEntry(q(card, "h3"), "split");
+                        createEntry(q(card, ".mt-10.mb-9 > p"), "split");
+                        qa(
+                            card,
+                            ".border-t.border-gray-200 span, .border-t.border-gray-200 h4"
+                        ).forEach((el) => createEntry(el, "single", el.tagName === "SPAN"));
+                        qa(card, ".border-t.border-gray-200 p").forEach((p) => createEntry(p, "split"));
+                        createEntry(q(card, ":scope > a"), "textnodes", true);
+                    });
+                }
+
+                // 8. AI CAPABILITIES
+                const aiSection = sections[6];
+                if (aiSection) {
+                    const leftCol = q(aiSection, ".grid.lg\\:grid-cols-2 > div:first-child");
+                    if (leftCol) {
+                        createEntry(q(leftCol, ".flex-col > span"), "single", true);
+                        createEntry(q(leftCol, "h2"), "split");
+                        createEntry(q(leftCol, "p"), "split");
+                    }
+                    qa(aiSection, ".grid.md\\:grid-cols-2 > div").forEach((card) => {
+                        createEntry(q(card, "h4"), "split");
+                        createEntry(q(card, "p"), "split");
+                    });
+                }
+
+                // 9. DATA PROTECTION
+                const protectionSection = sections[7];
+                if (protectionSection) {
+                    createEntry(q(protectionSection, ".hidden.md\\:flex > span"), "textnodes", true);
+                    createEntry(q(protectionSection, ".hidden.md\\:flex > p"), "split");
+                    qa(protectionSection, ".md\\:flex.justify-center.grid > div > span").forEach((st) =>
+                        createEntry(st, "flexlines")
+                    );
+                }
+
+                // 10. PARTNERS (Leaves #logoTrack carousel untouched)
+                const partnersSection = sections[8];
+                if (partnersSection) {
+                    createEntry(q(partnersSection, ".text-center > span"), "single", true);
+                    createEntry(q(partnersSection, "h2"), "split");
+                }
+
+                // 11. STATEMENT BANNER (Preserves colored badges & inline icon)
+                const statementSection = sections[9];
+                if (statementSection) {
+                    createEntry(q(statementSection, "h2"), "split");
+                }
+
+                // 12. FINAL CTA
+                const ctaSection = sections[10];
+                if (ctaSection) {
+                    createEntry(q(ctaSection, ".whitespace-nowrap"), "single", true);
+                    createEntry(q(ctaSection, "h2"), "split");
+                    createEntry(q(ctaSection, "button"), "textnodes", true);
+                }
+
+                // 13. FOOTER
+                if (footerEl) {
+                    createEntry(q(footerEl, "h2"), "split");
+                    createEntry(q(footerEl, ".col-span-2 > p"), "split");
+                    createEntry(q(footerEl, ".col-span-2 > a"), "textnodes", true);
+                    qa(footerEl, "h3").forEach((h) => createEntry(h, "single", true));
+                    qa(footerEl, "ul li a").forEach((a) => createEntry(a, "single", true));
+                    qa(footerEl, ".mt-12 > a, .mt-12 > p").forEach((el) => createEntry(el, "single", true));
+                }
+            }
+
+            /**
+             * Kills existing batch ScrollTriggers without affecting any other triggers.
+             */
+            function killBatchTriggers() {
+                batchTriggers.forEach((st) => st.kill());
+                batchTriggers = [];
+            }
+
+            /**
+             * Animates a batch of individual lines entering the viewport independently.
+             * Keeps the DOM structure 100% stable after completion — only clearing
+             * temporary animation properties (transform & willChange) to prevent CLS.
+             */
+            function revealBatch(batch) {
+                const pending = batch.filter((lineEl) => !lineEl._numuRevealed);
+                if (pending.length === 0) return;
+
+                pending.forEach((lineEl) => {
+                    lineEl._numuRevealed = true;
+                });
+
+                gsap.to(pending, {
+                    yPercent: CONFIG.yPercentTo,
+                    duration: CONFIG.duration,
+                    ease: CONFIG.ease,
+                    stagger: CONFIG.stagger,
+                    overwrite: "auto",
+                    onComplete: () => {
+                        pending.forEach((lineEl) => {
+                            gsap.set(lineEl, { clearProps: "transform,willChange" });
+                            const entry = lineEl._numuEntry;
+                            if (entry && entry.lines.every((l) => l._numuRevealed)) {
+                                entry.fullyRevealed = true;
+                            }
+                        });
+                    }
+                });
+            }
+
+            /**
+             * Registers independent per-line ScrollTrigger.batch triggers.
+             * Each line stays hidden at yPercent: 120 until THAT line enters ~90% of the viewport.
+             */
+            function bindBatchTriggers(targetLines) {
+                if (!targetLines || targetLines.length === 0) return;
+
+                // Keep all unrevealed lines strictly masked below their baseline
+                gsap.set(targetLines, {
+                    yPercent: CONFIG.yPercentFrom,
+                    willChange: "transform"
+                });
+
+                const triggers = ScrollTrigger.batch(targetLines, {
+                    start: CONFIG.triggerStart,
+                    once: true,
+                    fastScrollEnd: true,
+                    onEnter: (batch) => revealBatch(batch)
+                });
+
+                batchTriggers.push(...triggers);
+            }
+
+            /**
+             * Handles responsive browser width changes safely:
+             * - Re-splits SplitType entries only when width actually changes.
+             * - Already revealed entries remain permanently visible at yPercent: 0.
+             * - Unrevealed lines are re-bound to fresh batch triggers.
+             */
+            function handleResize() {
+                const newWidth = window.innerWidth;
+                if (newWidth === lastWidth) return;
+                lastWidth = newWidth;
+
+                if (resizeTimer) window.clearTimeout(resizeTimer);
+                resizeTimer = window.setTimeout(() => {
+                    try {
+                        killBatchTriggers();
+                        const linesToRebind = [];
+
+                        entries.forEach((entry) => {
+                            if (entry.mode === "split" && entry.splitInstance) {
+                                const wasFullyRevealed = entry.fullyRevealed || entry.lines.every((l) => l._numuRevealed);
+                                entry.splitInstance.revert();
+                                entry.splitInstance = null;
+
+                                const updated = splitElementLines(entry.el);
+                                if (updated) {
+                                    entry.splitInstance = updated.splitInstance;
+                                    entry.lines = updated.lines;
+                                    entry.fullyRevealed = wasFullyRevealed;
+
+                                    entry.lines.forEach((lineEl) => {
+                                        lineEl._numuEntry = entry;
+                                        lineEl._numuRevealed = wasFullyRevealed;
+                                        if (wasFullyRevealed) {
+                                            gsap.set(lineEl, { yPercent: 0, clearProps: "transform,willChange" });
+                                        } else {
+                                            linesToRebind.push(lineEl);
+                                        }
+                                    });
+                                }
+                            } else {
+                                entry.lines.forEach((lineEl) => {
+                                    if (!lineEl._numuRevealed) {
+                                        linesToRebind.push(lineEl);
+                                    }
+                                });
+                            }
+                        });
+
+                        if (linesToRebind.length > 0) {
+                            bindBatchTriggers(linesToRebind);
+                        }
+                        if (lenisInstance) lenisInstance.resize();
+                        ScrollTrigger.refresh();
+                    } catch (err) {
+                        restoreAllVisible();
+                        console.warn("Numu text reveal resize fallback:", err);
+                    }
+                }, CONFIG.resizeDebounce);
+            }
+
+            /**
+             * Fail-safe recovery: ensures no text, image, or box can ever remain hidden.
+             */
+            function restoreAllVisible() {
+                killBatchTriggers();
+                mediaTriggers.forEach((st) => st.kill());
+                mediaTriggers = [];
+
+                mediaTargets.forEach((el) => {
+                    if (typeof gsap !== "undefined") {
+                        gsap.set(el, { clearProps: "clipPath,scale,transform,willChange" });
+                    }
+                });
+
+                entries.forEach((entry) => {
+                    entry.lines.forEach((lineEl) => {
+                        if (typeof gsap !== "undefined") {
+                            gsap.set(lineEl, { yPercent: 0, clearProps: "transform,willChange" });
+                        }
+                    });
+                });
+            }
+
+            /**
+             * Animates a meaningful visual container (card, panel, image wrapper)
+             * with a directional clip-path reveal when it enters the viewport.
+             */
+            function animateBoxReveal(el, presetKey = "boxBottom") {
+                if (!el || el.dataset.numuBoxBound === "true") return;
+                el.dataset.numuBoxBound = "true";
+
+                const preset = CLIP_PRESETS[presetKey] || CLIP_PRESETS.boxBottom;
+                mediaTargets.push(el);
+
+                gsap.set(el, {
+                    clipPath: preset.from,
+                    willChange: "clip-path"
+                });
+
+                const tween = gsap.to(el, {
+                    clipPath: preset.to,
+                    duration: CONFIG.boxDuration,
+                    ease: CONFIG.boxEase,
+                    paused: true,
+                    onComplete: () => {
+                        gsap.set(el, { clearProps: "clipPath,willChange" });
+                    }
+                });
+
+                const st = ScrollTrigger.create({
+                    trigger: el,
+                    start: CONFIG.mediaTriggerStart,
+                    once: true,
+                    fastScrollEnd: true,
+                    onEnter: () => tween.play()
+                });
+
+                mediaTriggers.push(st);
+            }
+
+            /**
+             * Animates an individual image with a directional polygon clip-path
+             * reveal combined with a subtle Ken Burns scale-down (1.12 -> 1).
+             */
+            function animateImageReveal(img, presetKey = "polyUp") {
+                if (!img || img.dataset.numuImgBound === "true") return;
+                img.dataset.numuImgBound = "true";
+
+                if (img.parentElement) {
+                    img.parentElement.classList.add("numu-clip-overflow");
+                }
+
+                const preset = CLIP_PRESETS[presetKey] || CLIP_PRESETS.polyUp;
+                mediaTargets.push(img);
+
+                gsap.set(img, {
+                    clipPath: preset.from,
+                    scale: CONFIG.imageScaleFrom,
+                    transformOrigin: "center center",
+                    willChange: "clip-path, transform"
+                });
+
+                const tween = gsap.to(img, {
+                    clipPath: preset.to,
+                    scale: 1,
+                    duration: CONFIG.imageDuration,
+                    ease: CONFIG.imageEase,
+                    paused: true,
+                    onComplete: () => {
+                        gsap.set(img, { clearProps: "clipPath,scale,transform,willChange" });
+                    }
+                });
+
+                const st = ScrollTrigger.create({
+                    trigger: img,
+                    start: CONFIG.mediaTriggerStart,
+                    once: true,
+                    fastScrollEnd: true,
+                    onEnter: () => tween.play()
+                });
+
+                mediaTriggers.push(st);
+            }
+
+            /**
+             * Registers independent Box & Image reveals across all meaningful
+             * visual containers and images (excluding header logo, backgrounds,
+             * and #logoTrack carousel).
+             */
+            function initMediaReveals() {
+                const wrapper = document.querySelector("body > div");
+                if (!wrapper) return;
+
+                const sections = qa(wrapper, ":scope > section");
+
+                // 1. HERO: 3 glassmorphism stat cards
+                const heroSection = sections[0];
+                if (heroSection) {
+                    qa(heroSection, ".hidden.md\\:flex .backdrop-blur-md.rounded-3xl").forEach((card) =>
+                        animateBoxReveal(card, "boxBottom")
+                    );
+                }
+
+                // 2. OUR APPROACH: Image panels + Smart Technology card
+                const approachSection = sections[2];
+                if (approachSection) {
+                    const leftBox = q(approachSection, ".grid.lg\\:grid-cols-2 > div:first-child .rounded-3xl");
+                    const smartCard = q(approachSection, ".bg-gradient-to-r.rounded-3xl");
+                    const rightBox = q(approachSection, ".md\\:flex.grid > div:last-child");
+
+                    animateBoxReveal(leftBox, "boxBottom");
+                    animateImageReveal(q(leftBox, "img"), "polyDiagonal");
+
+                    animateBoxReveal(smartCard, "boxLeft");
+
+                    animateBoxReveal(rightBox, "boxRight");
+                    animateImageReveal(q(rightBox, "img"), "polyRight");
+                }
+
+                // 3. INTELLIGENT INSURANCE TECHNOLOGY: Hero agent visual
+                const intelligentSection = sections[3];
+                if (intelligentSection) {
+                    const agentImg = q(intelligentSection, ".w-full.h-screen.relative > img");
+                    animateImageReveal(agentImg, "polyUp");
+                }
+
+                // 4. OUR SOLUTIONS: Center 3D object + 3 solution cards
+                const solutionsSection = sections[4];
+                if (solutionsSection) {
+                    const solImg = q(solutionsSection, ".w-full.h-\\[200px\\] > img");
+                    animateImageReveal(solImg, "polyDiagonal");
+
+                    qa(solutionsSection, ".grid.md\\:grid-cols-2.px-2 > div").forEach((card, idx) => {
+                        const dir = idx === 0 ? "boxLeft" : idx === 2 ? "boxRight" : "boxBottom";
+                        animateBoxReveal(card, dir);
+                    });
+                }
+
+                // 5. OUR PRODUCTS: Health & Motor platform cards
+                const productsSection = sections[5];
+                if (productsSection) {
+                    const productCards = qa(productsSection, ".grid.grid-cols-1.lg\\:grid-cols-2 > .group");
+                    if (productCards[0]) animateBoxReveal(productCards[0], "boxLeft");
+                    if (productCards[1]) animateBoxReveal(productCards[1], "boxRight");
+                }
+
+                // 6. AI CAPABILITIES: Left underwriting image panel + 4 AI feature cards
+                const aiSection = sections[6];
+                if (aiSection) {
+                    const panel = q(aiSection, ".rounded-t-\\[70px\\]");
+                    animateBoxReveal(panel, "boxBottom");
+                    animateImageReveal(q(panel, "img"), "polyLeft");
+
+                    qa(aiSection, ".grid.md\\:grid-cols-2 > div").forEach((card, idx) => {
+                        animateBoxReveal(card, idx % 2 === 0 ? "boxLeft" : "boxRight");
+                    });
+                }
+
+                // 7. DATA PROTECTION: Center 3D object
+                const protectionSection = sections[7];
+                if (protectionSection) {
+                    const shieldImg = q(protectionSection, ".w-auto.h-\\[250px\\] > img");
+                    animateImageReveal(shieldImg, "polyDiagonal");
+                }
+
+                // 8. FINAL CTA: Rounded banner container + background photo
+                const ctaSection = sections[10];
+                if (ctaSection) {
+                    const ctaPanel = q(ctaSection, ".rounded-\\[40px\\]");
+                    animateBoxReveal(ctaPanel, "boxBottom");
+                    animateImageReveal(q(ctaPanel, "img[src*='get-in-touch']"), "polyUp");
+                }
+            }
+
+            /**
+             * Initializes Lenis smooth scrolling and synchronizes it with
+             * GSAP's ticker and ScrollTrigger.update (single shared loop).
+             * Falls back cleanly to native browser scrolling if Lenis is unavailable.
+             */
+            function initLenis() {
+                if (typeof Lenis === "undefined" || lenisInstance) return;
+
+                try {
+                    lenisInstance = new Lenis({
+                        duration: 1.1,
+                        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+                        smoothWheel: true,
+                        wheelMultiplier: 1,
+                        touchMultiplier: 1.5,
+                        infinite: false
+                    });
+
+                    lenisInstance.on("scroll", ScrollTrigger.update);
+
+                    lenisTickFn = (time) => {
+                        if (lenisInstance) {
+                            lenisInstance.raf(time * 1000);
+                        }
+                    };
+
+                    gsap.ticker.add(lenisTickFn);
+                    gsap.ticker.lagSmoothing(0);
+                } catch (err) {
+                    destroyLenis();
+                    console.warn("Lenis smooth scroll fallback to native:", err);
+                }
+            }
+
+            /**
+             * Cleans up Lenis instance, scroll listener, and GSAP ticker callback.
+             */
+            function destroyLenis() {
+                if (lenisTickFn && typeof gsap !== "undefined") {
+                    gsap.ticker.remove(lenisTickFn);
+                    lenisTickFn = null;
+                }
+                if (lenisInstance) {
+                    lenisInstance.off("scroll", ScrollTrigger.update);
+                    lenisInstance.destroy();
+                    lenisInstance = null;
+                }
+            }
+
+            /**
+             * Entry point — registers ScrollTrigger, initializes Lenis,
+             * splits all target lines, initializes image & box reveals,
+             * and binds per-line batch triggers once.
+             */
+            function initNumuLineReveal() {
+                if (typeof gsap === "undefined" || typeof ScrollTrigger === "undefined") {
+                    return;
+                }
+
+                gsap.registerPlugin(ScrollTrigger);
+
+                try {
+                    initLenis();
+                    buildEntries();
+
+                    const allLines = entries.flatMap((entry) => entry.lines);
+                    if (allLines.length > 0) {
+                        bindBatchTriggers(allLines);
+                    }
+
+                    initMediaReveals();
+
+                    // Reveal any elements already inside the initial viewport on load
+                    ScrollTrigger.refresh();
+
+                    const onLoadRefresh = () => {
+                        if (lenisInstance) lenisInstance.resize();
+                        ScrollTrigger.refresh();
+                    };
+
+                    window.addEventListener("resize", handleResize, { passive: true });
+                    window.addEventListener("load", onLoadRefresh, { once: true });
+                    window.addEventListener(
+                        "pagehide",
+                        () => {
+                            window.removeEventListener("resize", handleResize);
+                            destroyLenis();
+                        },
+                        { once: true }
+                    );
+                } catch (err) {
+                    destroyLenis();
+                    restoreAllVisible();
+                    console.warn("Numu reveal system fallback activated:", err);
+                }
+            }
+
+            /**
+             * Wait for DOM + web fonts (with an 800ms safety cap) so SplitType
+             * measures actual rendered line breaks accurately.
+             */
+            function boot() {
+                let initialized = false;
+                const runOnce = () => {
+                    if (initialized) return;
+                    initialized = true;
+                    initNumuLineReveal();
+                };
+
+                if (document.fonts && document.fonts.ready) {
+                    const fallbackTimer = window.setTimeout(runOnce, 800);
+                    document.fonts.ready
+                        .then(() => {
+                            window.clearTimeout(fallbackTimer);
+                            runOnce();
+                        })
+                        .catch(() => {
+                            window.clearTimeout(fallbackTimer);
+                            runOnce();
+                        });
+                } else {
+                    runOnce();
+                }
+            }
+
+            if (document.readyState === "loading") {
+                document.addEventListener("DOMContentLoaded", boot, { once: true });
+            } else {
+                boot();
+            }
+        })();
+    </script>
+</body>
+
+</html>
