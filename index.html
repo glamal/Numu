@@ -70,6 +70,31 @@
                 overflow: visible;
             }
         }
+
+        @keyframes blob {
+            0%, 100% {
+                transform: translate(0, 0) scale(1);
+                border-radius: 42% 58% 65% 35% / 45% 40% 60% 55%;
+            }
+            25% {
+                transform: translate(15px, -10px) scale(1.05);
+                border-radius: 58% 42% 35% 65% / 55% 60% 40% 45%;
+            }
+            50% {
+                transform: translate(-10px, 15px) scale(0.95);
+                border-radius: 35% 65% 55% 45% / 60% 35% 65% 40%;
+            }
+            75% {
+                transform: translate(10px, 5px) scale(1.03);
+                border-radius: 65% 35% 45% 55% / 40% 55% 45% 60%;
+            }
+        }
+
+        .blob-animation {
+            animation: blob 12s ease-in-out infinite;
+            transform-origin: center;
+            will-change: transform, border-radius;
+        }
     </style>
 </head>
 
@@ -305,22 +330,28 @@
 
         <section>
             <div class="h-screen relative">
-                <div class="absolute top-0 bottom-0 left-0 right-0 opacity-5">
+                <div class="absolute top-0 bottom-0 left-0 right-0 opacity-4">
                     <img src="./asset/logo.png" alt="" class="w-full h-full object-contain">
                 </div>
                 <div class="h-full relative flex justify-center items-center px-6 pb-5">
-                    <div class="flex flex-col juatify-center items-center">
-                        <span class="mb-5">About Numu</span>
-                        <div>
-                            <p class="md:text-left font-light text-3xl md:text-5xl text-center md:text-start">
-                                <span class="md:pl-34">
-                                    <span class="text-[#ff7a59] font-normal">Numu</span> provides insurers and
-                                    reinsurers
-                                </span>
-                                <span class="max-w-[900px] lg:block">
-                                    with reliable SaaS platforms for underwriting and distribution. Our low-code solutions simplify workflows, reduce operational costs, and improve operational efficiency across insurance processes.
-                                </span>
-                            </p>
+                    <div class="grid md:grid-cols-2 justify-center max-w-[900px] mx-auto items-center gap-10">
+                        <div class="w-full h-[400px] rounded-t-[100px] overflow-hidden rounded-bl-[100px]">
+                            <img src="./asset/logo.png" alt="" class="w-full h-full object-contain ">
+                        </div>
+                        <div class="flex flex-col juatify-center items-center md:items-start">
+                            <span class="mb-5 text-5xl">About Numu</span>
+                            <div>
+                                <p class="md:text-left font-light text-center text-lg md:text-start">
+                                    
+                                        <span class="text-[#ff7a59] font-normal">Numu</span> provides insurers and
+                                        reinsurers
+                                   
+                                    
+                                        with reliable SaaS platforms for underwriting and distribution. Our low-code solutions simplify
+                                        workflows, reduce operational costs, and improve operational efficiency across insurance processes.
+                                    
+                                </p>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -1522,19 +1553,11 @@ window.addEventListener("scroll", updateMobileHeader, {
                     createEntry(q(heroSection, ".flex.md\\:hidden button"), "textnodes", true);
                 }
 
-                // 3. ABOUT (Split each child span independently to preserve md:pl-34, colored Numu, and lg:block)
+                // 3. ABOUT (Split entire paragraph so highlighted "Numu" and remaining text animate together)
                 const aboutSection = sections[1];
                 if (aboutSection) {
                     createEntry(q(aboutSection, ".flex-col > span"), "single", true);
-                    const aboutP = q(aboutSection, "p");
-                    if (aboutP) {
-                        const childSpans = qa(aboutP, ":scope > span");
-                        if (childSpans.length > 0) {
-                            childSpans.forEach((span) => createEntry(span, "split"));
-                        } else {
-                            createEntry(aboutP, "split");
-                        }
-                    }
+                    createEntry(q(aboutSection, "p"), "split");
                 }
 
                 // 4. OUR APPROACH
@@ -1906,6 +1929,14 @@ window.addEventListener("scroll", updateMobileHeader, {
                     qa(heroSection, ".hidden.md\\:flex .backdrop-blur-md.rounded-3xl").forEach((card) =>
                         animateBoxReveal(card, "boxBottom")
                     );
+                }
+
+                // 2. ABOUT: Foreground logo container + image reveal (leaves background watermark untouched)
+                const aboutSection = sections[1];
+                if (aboutSection) {
+                    const aboutImgBox = q(aboutSection, ".rounded-t-\\[100px\\]");
+                    animateBoxReveal(aboutImgBox, "boxBottom");
+                    animateImageReveal(q(aboutImgBox, "img"), "polyDiagonal");
                 }
 
                 // 2. OUR APPROACH: Image panels + Smart Technology card
